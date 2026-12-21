@@ -152,6 +152,13 @@ class SettingsScreen extends StatelessWidget {
               _SectionTitle(title: 'Sobre la app'),
               const SizedBox(height: 8),
               _SettingsTile(
+                icon: Icons.accessibility_new_rounded,
+                title: 'Postura y alineación',
+                subtitle: 'Cámara on-device, sin enviar video',
+                onTap: () => context.push('/posture'),
+              ),
+              const SizedBox(height: 8),
+              _SettingsTile(
                 icon: Icons.support_agent_rounded,
                 title: 'Agente de soporte y ayuda (IA Local)',
                 subtitle: 'Consultas accesibles, técnicas y pedagógicas',

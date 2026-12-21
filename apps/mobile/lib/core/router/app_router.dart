@@ -57,6 +57,7 @@ import '../../features/social/presentation/screens/user_profile_screen.dart';
 import '../../features/social/presentation/screens/user_search_screen.dart';
 import '../../features/subscription/presentation/screens/paywall_screen.dart';
 import '../../features/subscription/presentation/screens/payment_screen.dart';
+import '../../features/practice/posture/presentation/screens/posture_camera_view.dart';
 import '../../features/support/presentation/screens/support_agent_screen.dart';
 import '../../features/tutor/presentation/tutor_button.dart';
 
@@ -245,6 +246,15 @@ class AppRouter {
       GoRoute(
         path: '/privacy-policy',
         builder: (context, state) => const PrivacyPolicyScreen(),
+      ),
+      GoRoute(
+        path: '/posture',
+        builder: (context, state) => PostureCameraView(
+          instrument: context
+              .read<ActiveInstrumentBloc>()
+              .state
+              .activeInstrument,
+        ),
       ),
       GoRoute(
         path: '/support',
