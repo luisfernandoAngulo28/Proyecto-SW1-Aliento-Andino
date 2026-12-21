@@ -1,7 +1,7 @@
 """Servicio de perfiles de usuario, follows y búsqueda."""
 
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import and_, exists, func, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -541,3 +541,28 @@ async def update_user(db: AsyncSession, user: User, update_data: UserUpdate) -> 
     await db.commit()
     await db.refresh(user)
     return user
+
+
+async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
+    """Obtiene un usuario por ID, o None si no existe."""
+    result = await db.execute(select(User).where(User.id == user_id))
+    return result.scalar_one_or_none()
+
+
+async def list_announcement_recipient_ids(db: AsyncSession, segment: str) -> list[uuid.UUID]:
+    """IDs de usuarios activos y no baneados del segmento (all, premium o free)."""
+    now = datetime.now(UTC)
+    conditions = [User.is_active.is_(True), User.is_banned.is_(False)]
+    if segment == "premium":
+        conditions.append(User.subscription_status == "premium")
+        conditions.append(User.subscription_expires_at > now)
+    elif segment == "free":
+        conditions.append(
+            or_(
+                User.subscription_status != "premium",
+                User.subscription_expires_at.is_(None),
+                User.subscription_expires_at <= now,
+            )
+        )
+    result = await db.execute(select(User.id).where(and_(*conditions)))
+    return [r[0] for r in result.all()]

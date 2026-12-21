@@ -4,7 +4,6 @@ import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
@@ -205,7 +204,7 @@ async def reset_user_password(
     db: AsyncSession = Depends(get_db),
 ):
     """Dispara el envío del email de reseteo de contraseña al usuario."""
-    user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
+    user = await user_service.get_user_by_id(db, user_id)
     if user is None:
         raise HTTPException(status_code=404, detail="Usuario no encontrado")
     if user.auth_provider != "local":

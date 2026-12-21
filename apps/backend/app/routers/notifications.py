@@ -6,15 +6,13 @@ from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
-from app.models.notification import Notification, NotificationToken
 from app.models.user import User
 from app.schemas.auth import MessageResponse
-from app.services import fcm_service
+from app.services import fcm_service, notification_service
 
 logger = logging.getLogger(__name__)
 
@@ -59,23 +57,7 @@ async def register_token(
     current_user: User = Depends(get_current_user),
 ):
     """Registrar o actualizar un token FCM del usuario actual."""
-    # Si el token ya existe para otro usuario, reasignarlo (cambio de cuenta en el mismo device).
-    result = await db.execute(
-        select(NotificationToken).where(NotificationToken.token == data.token)
-    )
-    existing = result.scalar_one_or_none()
-    if existing:
-        existing.user_id = current_user.id
-        existing.platform = data.platform
-    else:
-        db.add(
-            NotificationToken(
-                user_id=current_user.id,
-                token=data.token,
-                platform=data.platform,
-            )
-        )
-    await db.commit()
+    await notification_service.register_token(db, current_user.id, data.token, data.platform)
     return MessageResponse(message="Token registrado")
 
 
@@ -86,13 +68,7 @@ async def unregister_token(
     current_user: User = Depends(get_current_user),
 ):
     """Eliminar un token FCM (al hacer logout o desinstalar)."""
-    await db.execute(
-        delete(NotificationToken).where(
-            NotificationToken.token == data.token,
-            NotificationToken.user_id == current_user.id,
-        )
-    )
-    await db.commit()
+    await notification_service.unregister_token(db, current_user.id, data.token)
     return MessageResponse(message="Token eliminado")
 
 
@@ -111,10 +87,7 @@ async def send_test_notification(
             detail="Tenés las notificaciones push desactivadas",
         )
 
-    result = await db.execute(
-        select(NotificationToken.token).where(NotificationToken.user_id == current_user.id)
-    )
-    tokens = [row[0] for row in result.all()]
+    tokens = await notification_service.get_user_tokens(db, current_user.id)
     if not tokens:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -130,8 +103,7 @@ async def send_test_notification(
 
     # Limpiar tokens inválidos
     if invalid:
-        await db.execute(delete(NotificationToken).where(NotificationToken.token.in_(invalid)))
-        await db.commit()
+        await notification_service.delete_invalid_tokens(db, invalid)
 
     if success_count == 0:
         raise HTTPException(
@@ -152,30 +124,7 @@ async def list_notifications(
     current_user: User = Depends(get_current_user),
 ):
     """Listar las últimas N notificaciones del usuario actual + unread count."""
-    result = await db.execute(
-        select(Notification)
-        .where(Notification.user_id == current_user.id)
-        .order_by(Notification.created_at.desc())
-        .limit(limit)
-    )
-    items = list(result.scalars().all())
-
-    total_result = await db.execute(
-        select(func.count())
-        .select_from(Notification)
-        .where(Notification.user_id == current_user.id)
-    )
-    total = total_result.scalar() or 0
-
-    unread_result = await db.execute(
-        select(func.count())
-        .select_from(Notification)
-        .where(
-            Notification.user_id == current_user.id,
-            Notification.is_read.is_(False),
-        )
-    )
-    unread = unread_result.scalar() or 0
+    items, total, unread = await notification_service.list_notifications(db, current_user.id, limit)
 
     return NotificationListResponse(
         items=[NotificationItem.model_validate(n) for n in items],
@@ -190,15 +139,9 @@ async def unread_count(
     current_user: User = Depends(get_current_user),
 ):
     """Cantidad de notificaciones no leídas (para el badge de la campanita)."""
-    result = await db.execute(
-        select(func.count())
-        .select_from(Notification)
-        .where(
-            Notification.user_id == current_user.id,
-            Notification.is_read.is_(False),
-        )
+    return UnreadCountResponse(
+        unread_count=await notification_service.count_unread(db, current_user.id)
     )
-    return UnreadCountResponse(unread_count=result.scalar() or 0)
 
 
 @router.post("/mark-read/{notification_id}", response_model=MessageResponse)
@@ -208,16 +151,8 @@ async def mark_read(
     current_user: User = Depends(get_current_user),
 ):
     """Marcar una notificación como leída."""
-    result = await db.execute(
-        update(Notification)
-        .where(
-            Notification.id == notification_id,
-            Notification.user_id == current_user.id,
-        )
-        .values(is_read=True)
-    )
-    await db.commit()
-    if result.rowcount == 0:
+    updated = await notification_service.mark_read(db, current_user.id, notification_id)
+    if not updated:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Notificación no encontrada",
@@ -231,13 +166,5 @@ async def mark_all_read(
     current_user: User = Depends(get_current_user),
 ):
     """Marcar todas las notificaciones del usuario como leídas."""
-    result = await db.execute(
-        update(Notification)
-        .where(
-            Notification.user_id == current_user.id,
-            Notification.is_read.is_(False),
-        )
-        .values(is_read=True)
-    )
-    await db.commit()
-    return MessageResponse(message=f"{result.rowcount} notificaciones marcadas como leídas")
+    count = await notification_service.mark_all_read(db, current_user.id)
+    return MessageResponse(message=f"{count} notificaciones marcadas como leídas")
