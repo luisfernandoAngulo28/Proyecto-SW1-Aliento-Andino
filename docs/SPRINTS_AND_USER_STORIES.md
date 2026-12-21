@@ -43,8 +43,8 @@ flowchart LR
 
 Esta tabla resume todos los ítems de trabajo del proyecto y enlaza directamente con los issues abiertos en GitHub:
 
-| ID         | Issue GitHub                                                                                                                                   | Tipo / Rol  | Área      | SP  | Milestone / Sprint | Dependencia        | Estado  |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :---------- | :-------- | :-: | :----------------- | :----------------- | :------ |
+| ID         | Issue GitHub                                                                                                                                                     | Tipo / Rol  | Área      | SP  | Milestone / Sprint | Dependencia        | Estado  |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------- | :-------- | :-: | :----------------- | :----------------- | :------ |
 | **S0-01**  | [#1 Configuración de Monorepo pnpm, Prettier, commitlint y Husky](https://github.com/luisfernandoAngulo28/Proyecto-SW1-Aliento-Andino/issues/1)                  | `chore`     | `infra`   |  3  | Sprint 0           | Ninguna            | Cerrada |
 | **S0-02**  | [#2 Entorno Canónico Docker Compose (FastAPI + PostgreSQL 16)](https://github.com/luisfernandoAngulo28/Proyecto-SW1-Aliento-Andino/issues/2)                     | `chore`     | `infra`   |  3  | Sprint 0           | Ninguna            | Cerrada |
 | **S0-03**  | [#3 Pipeline de CI/CD Diferencial y Guardas de Repositorio](https://github.com/luisfernandoAngulo28/Proyecto-SW1-Aliento-Andino/issues/3)                        | `chore`     | `ci`      |  5  | Sprint 0           | #1                 | Cerrada |

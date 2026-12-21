@@ -5,12 +5,12 @@ on:
   push:
     branches: [main]
     paths:
-      - 'apps/backend/**'
-      - 'apps/web/**'
-      - 'apps/docs/**'
-      - 'apps/ml/**'
-      - 'infra/**'
-      - '.github/workflows/deploy.yml'
+      - "apps/backend/**"
+      - "apps/web/**"
+      - "apps/docs/**"
+      - "apps/ml/**"
+      - "infra/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
       target:
