@@ -340,8 +340,8 @@ class _TutorSheetState extends State<TutorSheet> {
             if ((message.actions.isNotEmpty
                     ? message.actions
                     : (!isUser
-                        ? TutorRepository.inferActions(message.text)
-                        : const <TutorAction>[]))
+                          ? TutorRepository.inferActions(message.text)
+                          : const <TutorAction>[]))
                 .isNotEmpty) ...[
               const SizedBox(height: 12),
               _buildActionCard(
