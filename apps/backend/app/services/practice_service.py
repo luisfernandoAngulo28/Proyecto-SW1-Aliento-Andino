@@ -4,7 +4,7 @@ import math
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import distinct, func, select
+from sqlalchemy import distinct, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -412,3 +412,25 @@ async def get_admin_stats_overview(db: AsyncSession) -> dict:
         "highest_rated_lesson": highest_rated,
         "average_global_score": avg_global,
     }
+
+
+async def set_ai_feedback(db: AsyncSession, session_id: uuid.UUID, feedback: str) -> bool:
+    """Guarda el feedback de IA de una sesión. Devuelve False si la sesión no existe."""
+    result = await db.execute(
+        update(PracticeSession).where(PracticeSession.id == session_id).values(ai_feedback=feedback)
+    )
+    await db.commit()
+    return result.rowcount == 1
+
+
+async def get_user_session(
+    db: AsyncSession, session_id: uuid.UUID, user_id: uuid.UUID
+) -> PracticeSession | None:
+    """Obtiene una sesión de práctica por ID, solo si pertenece al usuario."""
+    result = await db.execute(
+        select(PracticeSession).where(
+            PracticeSession.id == session_id,
+            PracticeSession.user_id == user_id,
+        )
+    )
+    return result.scalar_one_or_none()

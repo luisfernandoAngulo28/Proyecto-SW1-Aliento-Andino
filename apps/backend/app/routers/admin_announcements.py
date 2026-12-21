@@ -2,17 +2,14 @@
 usuarios (todos / premium / free), reutilizando el dispatcher FCM existente.
 """
 
-from datetime import UTC, datetime
-
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
-from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
 from app.dependencies.auth import get_current_admin
 from app.models.user import User
-from app.services import audit_service, notification_dispatcher
+from app.services import audit_service, notification_dispatcher, user_service
 
 router = APIRouter(prefix="/api/admin/announcements", tags=["Admin Announcements"])
 
@@ -34,23 +31,7 @@ async def send_announcement(
     Devuelve cuántos usuarios se alcanzaron y a cuántos dispositivos se entregó
     el push (los que no tienen push activado igual reciben la notificación en la
     campanita)."""
-    now = datetime.now(UTC)
-    # Nunca a baneados/inactivos.
-    conditions = [User.is_active.is_(True), User.is_banned.is_(False)]
-    if payload.segment == "premium":
-        conditions.append(User.subscription_status == "premium")
-        conditions.append(User.subscription_expires_at > now)
-    elif payload.segment == "free":
-        conditions.append(
-            or_(
-                User.subscription_status != "premium",
-                User.subscription_expires_at.is_(None),
-                User.subscription_expires_at <= now,
-            )
-        )
-
-    result = await db.execute(select(User.id).where(and_(*conditions)))
-    user_ids = [r[0] for r in result.all()]
+    user_ids = await user_service.list_announcement_recipient_ids(db, payload.segment)
 
     delivered = await notification_dispatcher.notify_users(
         db,

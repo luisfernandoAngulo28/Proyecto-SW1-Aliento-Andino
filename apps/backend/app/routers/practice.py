@@ -4,7 +4,6 @@ import logging
 import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
-from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import async_session, get_db
@@ -55,13 +54,8 @@ async def _generate_and_save_feedback(
     if not feedback:
         return
     async with async_session() as db:
-        result = await db.execute(
-            update(PracticeSession)
-            .where(PracticeSession.id == session_id)
-            .values(ai_feedback=feedback)
-        )
-        await db.commit()
-    if result.rowcount != 1:
+        saved = await practice_service.set_ai_feedback(db, session_id, feedback)
+    if not saved:
         logger.warning("No se guardó ai_feedback: sesión %s no encontrada", session_id)
         return
     logger.info("ai_feedback guardado para sesión %s", session_id)
@@ -265,17 +259,7 @@ async def get_practice_session(
     current_user: User = Depends(get_current_user),
 ):
     """Obtener una sesión de práctica por ID. Útil para polling de ai_feedback."""
-    from sqlalchemy import select
-
-    from app.models.lesson import PracticeSession
-
-    result = await db.execute(
-        select(PracticeSession).where(
-            PracticeSession.id == session_id,
-            PracticeSession.user_id == current_user.id,
-        )
-    )
-    session = result.scalar_one_or_none()
+    session = await practice_service.get_user_session(db, session_id, current_user.id)
     if not session:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
