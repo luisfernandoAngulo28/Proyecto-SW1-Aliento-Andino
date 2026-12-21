@@ -37,6 +37,10 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
@@ -47,4 +51,13 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// ML Kit Image Labeling arrastra `linkfirebase` -> `firebase-iid` (obsoleto),
+// que duplica clases de `firebase-messaging` (FirebaseInstanceIdReceiver) y
+// rompe `checkReleaseDuplicateClasses`. firebase-messaging ya incluye esas
+// clases; `linkfirebase` solo se usa para modelos AutoML remotos, que la app
+// no usa (el reconocimiento corre con el modelo base on-device).
+configurations.all {
+    exclude(group = "com.google.firebase", module = "firebase-iid")
 }
