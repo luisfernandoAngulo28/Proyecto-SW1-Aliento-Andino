@@ -8,6 +8,7 @@ import '../bloc/practice/practice_bloc.dart';
 import '../bloc/practice/practice_event.dart';
 import '../bloc/practice/practice_state.dart';
 import '../services/note_detector.dart';
+import '../services/note_matching.dart';
 
 /// Widget que escucha el micrófono y emite eventos al PracticeBloc.
 ///
@@ -104,11 +105,16 @@ class _NoteListenerWidgetState extends State<NoteListenerWidget> {
     final expected = state.currentExpectedNote;
     if (expected.toUpperCase() == 'REST') return;
 
-    final match = _matchesExpected(
-      detected.note,
-      expected,
-      !state.octaveStrict,
-    );
+    // Por cents contra la frecuencia esperada; si el nombre no se puede
+    // interpretar, se compara por nombre de nota como antes.
+    final match = noteNameToFrequency(expected) != null
+        ? matchesExpectedFrequency(
+            detectedHz: detected.frequency,
+            expected: expected,
+            tolerateOctave: !state.octaveStrict,
+            a4: _detector.referenceA4,
+          )
+        : _matchesExpected(detected.note, expected, !state.octaveStrict);
     if (match) {
       context.read<PracticeBloc>().add(
         PracticeNoteCorrect(state.currentPosition),
