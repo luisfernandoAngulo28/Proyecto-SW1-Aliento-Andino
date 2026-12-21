@@ -131,10 +131,7 @@ class TutorRepository {
     if (actions.isEmpty && query != null) {
       actions = inferActions(query, m.answer);
     }
-    return TutorReply(
-      reply: m.answer,
-      actions: actions,
-    );
+    return TutorReply(reply: m.answer, actions: actions);
   }
 
   /// Deduce acciones agénticas según la consulta y respuesta si no vinieron explícitas.
@@ -152,10 +149,7 @@ class TutorRepository {
         combined.contains('zampona') ||
         combined.contains('tarka')) {
       return const [
-        TutorAction(
-          tool: 'navigate_to',
-          args: {'route': '/lessons'},
-        ),
+        TutorAction(tool: 'navigate_to', args: {'route': '/lessons'}),
         TutorAction(
           tool: 'highlight_element',
           args: {
@@ -171,10 +165,7 @@ class TutorRepository {
         combined.contains('tabla') ||
         combined.contains('podio')) {
       return const [
-        TutorAction(
-          tool: 'navigate_to',
-          args: {'route': '/rankings'},
-        ),
+        TutorAction(tool: 'navigate_to', args: {'route': '/rankings'}),
         TutorAction(
           tool: 'highlight_element',
           args: {
@@ -190,10 +181,7 @@ class TutorRepository {
         combined.contains('estadistic') ||
         combined.contains('score')) {
       return const [
-        TutorAction(
-          tool: 'navigate_to',
-          args: {'route': '/progress'},
-        ),
+        TutorAction(tool: 'navigate_to', args: {'route': '/progress'}),
         TutorAction(
           tool: 'highlight_element',
           args: {
@@ -209,10 +197,7 @@ class TutorRepository {
         combined.contains('post') ||
         combined.contains('comunidad')) {
       return const [
-        TutorAction(
-          tool: 'navigate_to',
-          args: {'route': '/social'},
-        ),
+        TutorAction(tool: 'navigate_to', args: {'route': '/social'}),
         TutorAction(
           tool: 'highlight_element',
           args: {

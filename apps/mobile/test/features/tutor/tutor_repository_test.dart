@@ -64,14 +64,19 @@ void main() {
       expect(msg.actions.first.tool, 'navigate_to');
     });
 
-    test('inferActions deduces navigation and highlight for lesson queries', () {
-      final actions = TutorRepository.inferActions('¿Cómo practico una lección?');
-      expect(actions, isNotEmpty);
-      expect(actions.first.tool, 'navigate_to');
-      expect(actions.first.args['route'], '/lessons');
-      expect(actions[1].tool, 'highlight_element');
-      expect(actions[1].args['target'], 'first_lesson_card');
-    });
+    test(
+      'inferActions deduces navigation and highlight for lesson queries',
+      () {
+        final actions = TutorRepository.inferActions(
+          '¿Cómo practico una lección?',
+        );
+        expect(actions, isNotEmpty);
+        expect(actions.first.tool, 'navigate_to');
+        expect(actions.first.args['route'], '/lessons');
+        expect(actions[1].tool, 'highlight_element');
+        expect(actions[1].args['target'], 'first_lesson_card');
+      },
+    );
 
     test('TutorReply and TutorAction tolerate missing fields', () {
       final reply = TutorReply.fromJson(<String, dynamic>{});
