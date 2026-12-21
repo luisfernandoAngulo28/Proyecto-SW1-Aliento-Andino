@@ -152,6 +152,13 @@ class SettingsScreen extends StatelessWidget {
               _SectionTitle(title: 'Sobre la app'),
               const SizedBox(height: 8),
               _SettingsTile(
+                icon: Icons.center_focus_strong_rounded,
+                title: 'Reconocer instrumento',
+                subtitle: 'Cámara on-device, sin enviar fotos',
+                onTap: () => context.push('/recognize-instrument'),
+              ),
+              const SizedBox(height: 8),
+              _SettingsTile(
                 icon: Icons.accessibility_new_rounded,
                 title: 'Postura y alineación',
                 subtitle: 'Cámara on-device, sin enviar video',

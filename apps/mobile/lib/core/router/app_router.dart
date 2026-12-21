@@ -58,6 +58,7 @@ import '../../features/social/presentation/screens/user_search_screen.dart';
 import '../../features/subscription/presentation/screens/paywall_screen.dart';
 import '../../features/subscription/presentation/screens/payment_screen.dart';
 import '../../features/practice/posture/presentation/screens/posture_camera_view.dart';
+import '../../features/instrument_recognition/presentation/instrument_recognition_screen.dart';
 import '../../features/support/presentation/screens/support_agent_screen.dart';
 import '../../features/tutor/presentation/tutor_button.dart';
 
@@ -255,6 +256,10 @@ class AppRouter {
               .state
               .activeInstrument,
         ),
+      ),
+      GoRoute(
+        path: '/recognize-instrument',
+        builder: (context, state) => const InstrumentRecognitionScreen(),
       ),
       GoRoute(
         path: '/support',
