@@ -1,0 +1,389 @@
+{
+  "version": 1,
+  "description": "Base de conocimiento del asistente offline de Aliento Andino. Cada entrada tiene varias formulaciones (q), una respuesta (a) y, opcionalmente, una acción de UI (navigate_to / highlight_element) que reusa el ejecutor del tutor.",
+  "entries": [
+    {
+      "id": "registro",
+      "q": [
+        "como me registro",
+        "crear una cuenta nueva",
+        "registrarme en la app",
+        "como creo mi usuario"
+      ],
+      "a": "Para crear tu cuenta, en la pantalla de inicio tocá 'Registrarme' y completá nombre, email y contraseña. Después podés entrar con tu email y contraseña."
+    },
+    {
+      "id": "recuperar_password",
+      "q": [
+        "olvide mi contraseña",
+        "recuperar contraseña",
+        "no puedo entrar a mi cuenta",
+        "restablecer clave",
+        "se me olvido la clave y no entro",
+        "no me acuerdo mi contraseña"
+      ],
+      "a": "Si olvidaste tu contraseña, en la pantalla de inicio de sesión tocá '¿Olvidaste tu contraseña?' y te enviaremos un correo con un enlace para restablecerla."
+    },
+    {
+      "id": "evaluacion_diagnostica",
+      "q": [
+        "que es la evaluacion diagnostica",
+        "como sabe la app mi nivel",
+        "test de nivel inicial",
+        "para que sirve el cuestionario del inicio"
+      ],
+      "a": "La evaluación diagnóstica es un cuestionario corto que hacés al empezar. Con tus respuestas la app calcula tu nivel y te arma una ruta de aprendizaje personalizada."
+    },
+    {
+      "id": "ruta_aprendizaje",
+      "q": [
+        "donde veo mi ruta de aprendizaje",
+        "que lecciones me toca hacer",
+        "mi plan de estudio",
+        "por donde sigo"
+      ],
+      "a": "Tu ruta de aprendizaje muestra las lecciones recomendadas según tu nivel, en orden. La encontrás en la pantalla principal de Lecciones; seguí la siguiente lección destacada.",
+      "action": {
+        "tool": "navigate_to",
+        "args": { "route": "/lessons" }
+      }
+    },
+    {
+      "id": "explorar_lecciones",
+      "q": [
+        "como busco lecciones",
+        "donde encuentro canciones para practicar",
+        "explorar el catalogo de lecciones",
+        "filtrar lecciones por dificultad"
+      ],
+      "a": "En la pestaña Lecciones podés buscar por nombre y filtrar por categoría y dificultad. Tocá una tarjeta de lección para abrirla y empezar.",
+      "action": {
+        "tool": "highlight_element",
+        "args": { "target": "lessons_search", "route": "/lessons" }
+      }
+    },
+    {
+      "id": "practicar_leccion",
+      "q": [
+        "como practico una leccion",
+        "empezar a tocar una cancion",
+        "como inicio una practica",
+        "modo leccion guiada"
+      ],
+      "a": "Abrí una lección desde Lecciones y tocá 'Practicar'. En el modo guiado la app te marca la nota a tocar paso a paso; también tenés práctica libre y modo entrenamiento.",
+      "action": {
+        "tool": "highlight_element",
+        "args": {
+          "target": "first_lesson_card",
+          "route": "/lessons",
+          "hint": "Toca aquí para abrir una lección y comenzar tu práctica."
+        }
+      }
+    },
+    {
+      "id": "modo_entrenamiento",
+      "q": [
+        "como cambio la velocidad bpm",
+        "repetir un fragmento",
+        "modo entrenamiento con parametros",
+        "como pongo el tempo mas lento o mas rapido",
+        "cambiar la velocidad de la cancion para practicar"
+      ],
+      "a": "En el modo entrenamiento podés ajustar la velocidad (BPM) y repetir en bucle un fragmento, para practicar de forma enfocada y progresiva.",
+      "action": {
+        "tool": "highlight_element",
+        "args": {
+          "target": "first_lesson_card",
+          "route": "/lessons",
+          "hint": "Abre una lección para configurar tempo y bucles de práctica."
+        }
+      }
+    },
+    {
+      "id": "guardar_leccion",
+      "q": [
+        "como guardo una leccion",
+        "guardar una publicacion",
+        "marcar como guardado",
+        "donde veo lo que guarde",
+        "guardar esta cancion para despues",
+        "guardar canciones para mas tarde"
+      ],
+      "a": "Tocá el ícono de marcador (bookmark) en una lección o publicación para guardarla. Después las encontrás en Perfil → Guardados.",
+      "action": { "tool": "navigate_to", "args": { "route": "/social/saved" } }
+    },
+    {
+      "id": "progreso",
+      "q": [
+        "donde veo mi progreso",
+        "mi score promedio",
+        "cuantas sesiones hice",
+        "mi avance",
+        "donde miro mi puntaje y mis sesiones",
+        "mi rendimiento y cuanto practique"
+      ],
+      "a": "En 'Mi Progreso' ves tu score promedio, sesiones totales, racha y tu actividad semanal. Llegás desde Perfil → Mi progreso.",
+      "action": { "tool": "navigate_to", "args": { "route": "/progress" } }
+    },
+    {
+      "id": "rachas",
+      "q": [
+        "que es la racha",
+        "como mantengo mi racha",
+        "racha de practica diaria",
+        "cuantos dias seguidos llevo"
+      ],
+      "a": "La racha cuenta los días seguidos que practicás. Practicá al menos una lección por día para no perderla. La ves en Mi Progreso y en Rankings → Rachas.",
+      "action": {
+        "tool": "highlight_element",
+        "args": {
+          "target": "progress_stats",
+          "route": "/progress",
+          "hint": "Consulta aquí tus días en racha y estadísticas de práctica."
+        }
+      }
+    },
+    {
+      "id": "rankings",
+      "q": ["como veo el ranking", "tabla de posiciones", "en que puesto estoy", "ranking semanal"],
+      "a": "En Rankings ves la tabla de posiciones Global, Semanal y por Rachas, con tu posición y tus puntos (XP). Cambiá de pestaña arriba.",
+      "action": {
+        "tool": "highlight_element",
+        "args": { "target": "rankings_tabs", "route": "/rankings" }
+      }
+    },
+    {
+      "id": "xp_niveles",
+      "q": ["que es el xp", "como subo de nivel", "para que sirven los puntos", "como gano puntos"],
+      "a": "Ganás XP (puntos) al completar lecciones y practicar. Acumular XP te sube de nivel y mejora tu posición en el ranking. Mirá tu XP en Mi XP, dentro de Perfil.",
+      "action": {
+        "tool": "navigate_to",
+        "args": { "route": "/profile" }
+      }
+    },
+    {
+      "id": "logros",
+      "q": [
+        "donde veo mis logros",
+        "que son las medallas",
+        "como desbloqueo logros",
+        "mis trofeos"
+      ],
+      "a": "Los logros son medallas que desbloqueás al cumplir metas (rachas, lecciones completadas, etc.). Los ves en 'Mis logros', desde Perfil o Rankings.",
+      "action": { "tool": "navigate_to", "args": { "route": "/achievements" } }
+    },
+    {
+      "id": "crear_publicacion",
+      "q": [
+        "como publico algo",
+        "crear una publicacion",
+        "compartir mi avance",
+        "subir un post",
+        "subir una publicacion a la comunidad",
+        "publicar en social"
+      ],
+      "a": "En la pestaña Social tocá el botón de crear (+) para hacer una publicación: escribí tu texto, usá #hashtags o @menciones y compartila con la comunidad.",
+      "action": {
+        "tool": "highlight_element",
+        "args": { "target": "create_post_button", "route": "/social" }
+      }
+    },
+    {
+      "id": "seguir_usuarios",
+      "q": [
+        "como sigo a alguien",
+        "seguir a otro usuario",
+        "como consigo seguidores",
+        "dejar de seguir",
+        "que hago para que la gente me siga",
+        "conseguir que me sigan"
+      ],
+      "a": "Entrá al perfil de un usuario y tocá 'Seguir'. Para encontrar gente, usá el buscador de la pestaña Social. Verás sus publicaciones en tu feed de Siguiendo."
+    },
+    {
+      "id": "hashtags_menciones",
+      "q": [
+        "como uso hashtags",
+        "que hace la arroba",
+        "mencionar a un usuario",
+        "para que sirve el numeral"
+      ],
+      "a": "Escribí #tema para etiquetar tu publicación (podés tocar un #hashtag para ver el feed de ese tema) y @usuario para mencionar a alguien, que recibirá una notificación."
+    },
+    {
+      "id": "comentar_like",
+      "q": [
+        "como comento una publicacion",
+        "dar me gusta",
+        "responder un comentario",
+        "como doy like"
+      ],
+      "a": "En cada publicación tocá el corazón para dar me gusta, y el ícono de comentario para comentar o responder a otros comentarios."
+    },
+    {
+      "id": "editar_perfil",
+      "q": [
+        "como edito mi perfil",
+        "cambiar mi foto",
+        "modificar mi nombre o bio",
+        "actualizar mi informacion"
+      ],
+      "a": "Entrá a Perfil y tocá 'Editar perfil' (o tu avatar) para cambiar tu nombre, foto y biografía.",
+      "action": { "tool": "navigate_to", "args": { "route": "/edit-profile" } }
+    },
+    {
+      "id": "configuracion",
+      "q": [
+        "donde esta la configuracion",
+        "ajustes de la app",
+        "como cambio mis preferencias",
+        "settings"
+      ],
+      "a": "La Configuración está en Perfil, en el ícono de engranaje arriba a la derecha (o en el menú 'Configuración'). Ahí ajustás tus preferencias y notificaciones.",
+      "action": {
+        "tool": "highlight_element",
+        "args": { "target": "profile_settings", "route": "/profile" }
+      }
+    },
+    {
+      "id": "notificaciones",
+      "q": [
+        "como activo las notificaciones",
+        "recordatorios de practica",
+        "no me llegan avisos",
+        "configurar notificaciones push"
+      ],
+      "a": "Activá o ajustá las notificaciones desde Perfil → Configuración. Ahí podés habilitar los recordatorios de práctica y los avisos de la comunidad.",
+      "action": {
+        "tool": "navigate_to",
+        "args": { "route": "/settings" }
+      }
+    },
+    {
+      "id": "modo_offline",
+      "q": [
+        "puedo usar la app sin internet",
+        "como descargo lecciones",
+        "practicar sin conexion",
+        "modo offline"
+      ],
+      "a": "Sí. Descargá una lección desde su pantalla para tenerla disponible sin internet, y usá los ejercicios básicos preempaquetados. Tu progreso se sincroniza cuando vuelva la conexión."
+    },
+    {
+      "id": "deteccion_notas",
+      "q": [
+        "como detecta las notas",
+        "la app reconoce lo que toco",
+        "deteccion de notas con ia",
+        "como sabe si toco bien"
+      ],
+      "a": "Aliento Andino usa el micrófono para analizar el audio: detecta las notas que tocás con un modelo de IA y te da retroalimentación de tu precisión en tiempo real."
+    },
+    {
+      "id": "postura_cuerpo",
+      "q": [
+        "analiza mi postura",
+        "como corrijo la posicion de mi cuerpo",
+        "deteccion de postura con la camara",
+        "tecnica de sujecion del instrumento"
+      ],
+      "a": "En el modo de práctica, la cámara puede analizar la postura de tu cuerpo y la sujeción del instrumento, mostrándote alertas visuales para corregir la técnica y evitar lesiones."
+    },
+    {
+      "id": "que_es_vivi",
+      "q": ["quien es vivi", "para que sirve el asistente", "como pido ayuda", "que podes hacer"],
+      "a": "Soy Vivi, tu tutor de Aliento Andino. Te ayudo a usar la app: puedo explicarte funciones, llevarte a una pantalla o resaltar un botón. Preguntame lo que necesites."
+    },
+    {
+      "id": "quena_sellado_orificios",
+      "q": [
+        "como se que estoy sellando bien los orificios",
+        "como sello los orificios de la quena",
+        "dedos en los orificios de la quena",
+        "fugas de aire en la quena"
+      ],
+      "a": "Para sellar bien los 7 orificios de la quena, apoya la yema del dedo (no la punta) de forma plana y firme sobre cada orificio. Si escuchas un sonido 'entrecortado' o débil, hay una fuga: ajusta la presión hasta obtener una nota limpia y clara."
+    },
+    {
+      "id": "quena_angulo_bisel",
+      "q": [
+        "cual es el angulo correcto del bisel de la quena",
+        "como inclino la quena",
+        "angulo de embocadura de la quena",
+        "donde pongo los labios en la quena"
+      ],
+      "a": "El bisel de la quena debe apoyarse sobre el borde inferior del labio inferior, con un ángulo de inclinación de aproximadamente 45° respecto al plano de la boca. Experimenta girando suavemente la quena hacia adentro o hacia afuera hasta que el sonido salga limpio y centrado."
+    },
+    {
+      "id": "zampona_alternancia_ira_arca",
+      "q": [
+        "como alterno entre hilera ira y arca",
+        "como uso las dos hileras de la zampona",
+        "diferencia entre ira y arca en la zampona",
+        "que es ira y arca"
+      ],
+      "a": "La zampoña tiene dos hileras de tubos: Ira (tubos más largos, notas graves) y Arca (tubos más cortos, notas agudas). La técnica tradicional implica alternar el soplo entre ambas hileras para completar la escala, como un diálogo entre dos voces. Practica soplar primero solo en Ira, luego solo en Arca, y luego alterna de forma fluida."
+    },
+    {
+      "id": "zampona_soplo_continuo",
+      "q": [
+        "debo soplar de forma continua o intermitente en la zampona",
+        "como es el soplo en la zampona",
+        "tecnica de soplo en la zampona",
+        "como controlo el aire en la zampona"
+      ],
+      "a": "El soplo en la zampoña debe ser continuo y bien dirigido hacia la boca del tubo, sin soplar demasiado fuerte ni demasiado suave. Mantén el flujo de aire constante y controla la intensidad para afinar: soplar más fuerte sube el tono, más suave lo baja."
+    },
+    {
+      "id": "tarka_timbre_rasgado",
+      "q": [
+        "como produzco el timbre rasgado de la tara",
+        "como suena el rasgado de la tarka",
+        "caracteristica del sonido de la tarka",
+        "como logro el sonido rasposo de la tarka"
+      ],
+      "a": "El timbre rasgado o 'tara' de la tarka se logra con una columna de aire firme y una presión de labios ligeramente mayor que en otros aerófonos. Experimenta tensando suavemente los labios y aumentando la velocidad del soplo hasta que el sonido adquiera ese carácter raspado y brillante característico del instrumento."
+    },
+    {
+      "id": "tarka_columna_aire",
+      "q": [
+        "como mantengo firme la columna de aire en la tarka",
+        "control del aire en la tarka",
+        "como soplo bien en la tarka",
+        "tecnica de respiracion para la tarka"
+      ],
+      "a": "Para mantener una columna de aire firme en la tarka, practica la respiración diafragmática: inhala profundo expandiendo el abdomen y exhala de forma controlada y constante. Mantén la espalda erguida y los hombros relajados para permitir que el diafragma trabaje libremente."
+    },
+    {
+      "id": "calibracion_respiratoria",
+      "q": [
+        "como calibro mi respiracion",
+        "calibrar microfono y aire",
+        "calibracion del instrumento",
+        "ajustar sensibilidad del microfono",
+        "calibrar soplido"
+      ],
+      "a": "Podés calibrar tu capacidad de soplo y el umbral del micrófono desde Perfil > Calibración de soplido para que la detección se adapte a tu instrumento andino.",
+      "action": {
+        "tool": "navigate_to",
+        "args": { "route": "/calibration" }
+      }
+    },
+    {
+      "id": "soporte_humano",
+      "q": [
+        "como contacto a soporte",
+        "contactar con una persona",
+        "hablar con soporte tecnico",
+        "ayuda de un humano",
+        "correo de soporte",
+        "reportar un problema tecnico"
+      ],
+      "a": "Podés escribir directamente a soporte@alientoandino.org. Nuestro equipo técnico y pedagógico te responderá a la brevedad.",
+      "action": {
+        "tool": "contact_support",
+        "args": { "email": "soporte@alientoandino.org" }
+      }
+    }
+  ]
+}

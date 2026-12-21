@@ -1,0 +1,85 @@
+# Entornos virtuales
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+!.env.production.example
+!.env.local.example
+*.pem
+*.key
+*.p12
+*.jks
+gcp-sa-key.json
+*-sa-key.json
+*-credentials.json
+deploy_key*
+service-account*.json
+backend/secrets/
+gemini-sa.json
+apps/mobile/android/app/google-services.json
+
+# Diagnostic / generated files
+all_errors.txt
+build_errors.txt
+REPORTE_DIAGNOSTICO.md
+
+# IDEs
+.idea/
+.vscode/
+.claude/
+.engram/
+.atl/
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node
+node_modules/
+dist/
+.angular/
+.cache/
+
+# Flutter & Dart
+build/
+.dart_tool/
+**/.dart_tool/
+**/build/
+.flutter-plugins-dependencies
+/mobile/
+*.log
+
+# Android (Gradle/Kotlin)
+.gradle/
+.kotlin/
+local.properties
+
+# Docusaurus
+apps/docs/.docusaurus/
+apps/docs/build/
+
+# Seeders, exportaciones y dumps generados (no commiteables)
+*.sql
+*.sql.gz
+*_export.json
+users_export.json
+exports/
+**/exports/
+seeds/generated/
+apps/backend/seeds/generated/
+*.dump

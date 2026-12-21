@@ -1,0 +1,6 @@
+# Entorno virtual del proyecto ML (NUNCA se commitea)
+.venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
