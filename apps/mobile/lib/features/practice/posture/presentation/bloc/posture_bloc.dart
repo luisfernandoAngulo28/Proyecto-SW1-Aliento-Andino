@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:mobile/core/audio/instrument.dart';
-import 'package:mobile/features/practice/posture/mediapipe_pose_service.dart';
+import 'package:mobile/features/practice/posture/mlkit_pose_frame_source.dart';
 import 'package:mobile/features/practice/posture/mediapipe_posture_pipeline.dart';
 import 'package:mobile/features/practice/posture/pose_frame_source.dart';
 import 'package:mobile/features/practice/posture/posture_scorer.dart';
@@ -145,7 +145,7 @@ class PostureBloc extends Bloc<PostureEvent, PostureState> {
   PostureBloc({
     PoseFrameSource? frameSource,
     MediaPipePosturePipeline? pipeline,
-  }) : _frameSource = frameSource ?? MediaPipePoseService(),
+  }) : _frameSource = frameSource ?? MlKitPoseFrameSource(),
        _pipeline = pipeline ?? const MediaPipePosturePipeline(),
        super(const PostureInitial()) {
     on<StartPostureMonitoringEvent>(_onStart);
@@ -234,6 +234,7 @@ class PostureBloc extends Bloc<PostureEvent, PostureState> {
   @override
   Future<void> close() async {
     await _teardown();
+    await _frameSource.dispose();
     return super.close();
   }
 }
