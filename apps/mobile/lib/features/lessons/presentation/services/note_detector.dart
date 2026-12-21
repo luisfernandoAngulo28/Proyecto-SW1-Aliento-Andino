@@ -51,9 +51,13 @@ class NoteDetector {
 
   static const int _sampleRate = 44100;
   static const int _bufferSize = 4096; // ~93ms a 44.1kHz
-  // Threshold de confianza alto para evitar ruido ambiente.
-  // YIN devuelve valores cerca de 1.0 para tonos puros y < 0.9 para ruido.
-  static const double _minConfidence = 0.92;
+  // Threshold de confianza. Un soplo real (quena, zampoña, tarka) tiene aire y
+  // ruido, así que la confianza de YIN raramente llega a 0.92; con 0.80 se
+  // reconocen esas notas y el ruido ambiente lo filtran la compuerta de energía
+  // (RMS) y el requisito de frames estables.
+  static const double _minConfidence = 0.80;
+  // Energía mínima (RMS, señal normalizada) para considerar que hay sonido.
+  static const double _minRms = 0.008;
   // Frecuencia mínima aceptada: C3 (~130.81 Hz). Por debajo es típicamente
   // rumble/vibración/voces graves, no instrumento.
   static const double _minFreq = 130.0;
@@ -61,6 +65,11 @@ class NoteDetector {
 
   // Buffer interno para acumular samples (monophonic YIN)
   final List<double> _sampleBuffer = [];
+
+  /// Frecuencia de referencia de A4 en Hz. Instrumentos andinos reales pueden
+  /// estar afinados distinto de 440 Hz; ajustarlo evita redondear a la nota
+  /// vecina.
+  double referenceA4 = 440.0;
 
   // Buffer rodante para chord detection (FFT requiere 8192 samples)
   final List<double> _chordBuffer = [];
@@ -319,6 +328,7 @@ class NoteDetector {
       final result = await _pitchDetector.getPitchFromFloatBuffer(samples);
       final freq = result.pitch;
       final pitched =
+          _rms(samples) >= _minRms &&
           result.pitched &&
           result.probability >= _minConfidence &&
           freq >= _minFreq &&
@@ -352,7 +362,7 @@ class NoteDetector {
   }
 
   /// Convierte una frecuencia a nombre de nota (C4, F#4, etc.).
-  /// Usa A4=440Hz como referencia.
+  /// Usa [referenceA4] (440 Hz por defecto).
   String _frequencyToNote(double freq) {
     const noteNames = [
       'C',
@@ -377,7 +387,16 @@ class NoteDetector {
   int _frequencyToMidi(double freq) {
     // MIDI: A4 (440Hz) = 69 ; semitono = freq * 2^(1/12)
     // formula: midi = 69 + 12 * log2(freq/440)
-    return (69 + 12 * (math.log(freq / 440.0) / math.ln2)).round();
+    return (69 + 12 * (math.log(freq / referenceA4) / math.ln2)).round();
+  }
+
+  double _rms(List<double> samples) {
+    if (samples.isEmpty) return 0;
+    var sum = 0.0;
+    for (final s in samples) {
+      sum += s * s;
+    }
+    return math.sqrt(sum / samples.length);
   }
 
   void _maybeEmit(DetectedNote note) {
