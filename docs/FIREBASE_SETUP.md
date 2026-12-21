@@ -45,8 +45,11 @@ El backend envía con `firebase-admin` (`app/services/fcm_service.py`).
 
 ```env
 GOOGLE_APPLICATION_CREDENTIALS=firebase-credentials.json
-VERTEX_PROJECT_ID=<project_id de Firebase>
 ```
+
+> **No definas `VERTEX_PROJECT_ID` solo para push.** El JSON de la cuenta de servicio ya
+> trae el `project_id`, y si `VERTEX_PROJECT_ID` está definido el tutor deja de usar Ollama
+> local y llama a Vertex AI (nube).
 
 En producción (VM de GCP) puede omitirse el archivo: se usan las _Application Default
 Credentials_ de la cuenta de servicio de la instancia. En AWS u otro proveedor, monta el JSON
