@@ -23,38 +23,63 @@ class TarkaFingeringWidget extends StatelessWidget {
       return const Padding(
         padding: EdgeInsets.all(12),
         child: Text(
-          'Note not available in the tarka scale',
+          'Nota no disponible en la escala de tarka',
           key: Key('tarka-out-of-range'),
           textAlign: TextAlign.center,
         ),
       );
     }
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF8B5E3C), // wood tone
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < TarkaFingering.holeCount; i++) ...[
-            _Hole(
-              key: Key('tarka-hole-${i + 1}'),
-              covered: resolved.holesCovered[i],
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          key: const Key('tarka-position-badge'),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          margin: const EdgeInsets.only(bottom: 10),
+          decoration: BoxDecoration(
+            color: AppTheme.cyan.withValues(alpha: 0.18),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppTheme.cyan.withValues(alpha: 0.5)),
+          ),
+          child: Text(
+            'Tarka · Número ${resolved.numericLabel}',
+            style: const TextStyle(
+              color: AppTheme.cyan,
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
             ),
-            if (i < TarkaFingering.holeCount - 1) const SizedBox(height: 8),
-          ],
-        ],
-      ),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF8B5E3C), // wood tone
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < TarkaFingering.holeCount; i++) ...[
+                _Hole(
+                  key: Key('tarka-hole-${i + 1}'),
+                  holeNumber: i + 1,
+                  covered: resolved.holesCovered[i],
+                ),
+                if (i < TarkaFingering.holeCount - 1) const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _Hole extends StatelessWidget {
+  final int holeNumber;
   final bool covered;
 
-  const _Hole({super.key, required this.covered});
+  const _Hole({super.key, required this.holeNumber, required this.covered});
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +88,7 @@ class _Hole extends StatelessWidget {
       child: Container(
         width: TarkaFingeringWidget.holeSize,
         height: TarkaFingeringWidget.holeSize,
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: covered ? AppTheme.cyan : Colors.transparent,
           border: Border.all(
@@ -70,6 +96,16 @@ class _Hole extends StatelessWidget {
             width: 2,
           ),
           borderRadius: BorderRadius.circular(6),
+        ),
+        child: ExcludeSemantics(
+          child: Text(
+            '$holeNumber',
+            style: TextStyle(
+              color: covered ? Colors.black87 : Colors.white70,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
         ),
       ),
     );

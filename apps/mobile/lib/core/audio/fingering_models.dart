@@ -259,21 +259,42 @@ class TarkaFingering {
 
   static const int holeCount = 6;
 
-  // Diatonic scale from Do5 to Re6.
-  // 1st octave (Do5..Si5): uncovering one hole at a time from the bottom.
+  /// Notación numérica tradicional de la tarka (0 a 6):
+  /// - `0`: todos los 6 orificios tapados (fundamental).
+  /// - `6`..`2`: número del primer orificio destapado contando desde arriba (1..6).
+  /// - `1`: todos los orificios destapados.
+  int get numericPosition {
+    final firstOpen = holesCovered.indexOf(false);
+    if (firstOpen == -1) return 0; // 6 tapados
+    return firstOpen + 1; // 1..6
+  }
+
+  /// Etiqueta corta legible de la posición numérica (ej. "0 (todos tapados)" o "3").
+  String get numericLabel =>
+      numericPosition == 0 ? '0 (todos tapados)' : '$numericPosition';
+
+  // Diatonic scale for Tarka across 4th and 5th octaves (Do4..Re6).
+  // Uncovering one hole at a time from the bottom (6 -> 5 -> 4 -> 3 -> 2 -> 1).
   // 2nd octave / overblown harmonics (tara):
   // Do6 (MIDI 84): sobre-soplo brillante sobre la fundamental (6 orificios cubiertos).
   // Re6 (MIDI 86): sobre-soplo sobre Re5 (5 orificios cubiertos).
   static const Map<int, List<bool>> _byMidi = {
-    72: [true, true, true, true, true, true], // Do5
-    74: [true, true, true, true, true, false], // Re5
-    76: [true, true, true, true, false, false], // Mi5
-    77: [true, true, true, false, false, false], // Fa5
-    79: [true, true, false, false, false, false], // Sol5
-    81: [true, false, false, false, false, false], // La5
-    83: [false, false, false, false, false, false], // Si5
-    84: [true, true, true, true, true, true], // Do6 (sobre-soplo tara)
-    86: [true, true, true, true, true, false], // Re6 (sobre-soplo)
+    60: [true, true, true, true, true, true], // Do4 -> 0
+    62: [true, true, true, true, true, false], // Re4 -> 6
+    64: [true, true, true, true, false, false], // Mi4 -> 5
+    65: [true, true, true, false, false, false], // Fa4 -> 4
+    67: [true, true, false, false, false, false], // Sol4 -> 3
+    69: [true, false, false, false, false, false], // La4 -> 2
+    71: [false, false, false, false, false, false], // Si4 -> 1
+    72: [true, true, true, true, true, true], // Do5 -> 0
+    74: [true, true, true, true, true, false], // Re5 -> 6
+    76: [true, true, true, true, false, false], // Mi5 -> 5
+    77: [true, true, true, false, false, false], // Fa5 -> 4
+    79: [true, true, false, false, false, false], // Sol5 -> 3
+    81: [true, false, false, false, false, false], // La5 -> 2
+    83: [false, false, false, false, false, false], // Si5 -> 1
+    84: [true, true, true, true, true, true], // Do6 (sobre-soplo tara) -> 0
+    86: [true, true, true, true, true, false], // Re6 (sobre-soplo) -> 6
   };
 
   /// Returns the fingering for [note], or null when the tarka scale does not
