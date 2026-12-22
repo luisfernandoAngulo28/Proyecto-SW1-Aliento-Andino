@@ -22,8 +22,11 @@ class HandLandmarkerService {
   bool _streaming = false;
   bool _disposed = false;
   bool _busy = false;
+  bool _creating = false;
   DateTime _lastRun = DateTime.fromMillisecondsSinceEpoch(0);
-  static const _minInterval = Duration(milliseconds: 130); // ~7-8 fps
+  // ~4 fps: suficiente para coaching de postura y deja aire al hilo principal
+  // (el micrófono también analiza notas en paralelo).
+  static const _minInterval = Duration(milliseconds: 250);
 
   /// Manos detectadas en el último frame procesado (vacío = ninguna).
   final ValueNotifier<List<Hand>> hands = ValueNotifier<List<Hand>>([]);
@@ -32,8 +35,17 @@ class HandLandmarkerService {
   Future<void> start(CameraController controller) async {
     if (_disposed) return;
     _controller = controller;
-    _plugin ??= _createPlugin();
-    if (_plugin == null) return;
+    if (_plugin == null) {
+      if (_creating) return;
+      _creating = true;
+      // Dejar que la UI pinte el preview de la cámara antes de cargar el
+      // modelo (la carga es síncrona y bloquea el hilo un instante).
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      if (_disposed) return;
+      _plugin = _createPlugin();
+      _creating = false;
+    }
+    if (_plugin == null || _disposed) return;
 
     if (_streaming) return;
     try {
@@ -46,16 +58,19 @@ class HandLandmarkerService {
 
   HandLandmarkerPlugin? _createPlugin() {
     try {
+      // CPU: la inicialización del delegate GPU se cuelga varios segundos en
+      // algunos Android (MIUI/Samsung) y provocaba "La app no responde".
       return HandLandmarkerPlugin.create(
         numHands: 2,
         minHandDetectionConfidence: 0.5,
+        delegate: HandLandmarkerDelegate.cpu,
       );
     } catch (_) {
-      // GPU puede no estar disponible en algunos dispositivos → CPU.
       try {
         return HandLandmarkerPlugin.create(
-          numHands: 2,
+          numHands: 1,
           minHandDetectionConfidence: 0.5,
+          delegate: HandLandmarkerDelegate.cpu,
         );
       } catch (e) {
         debugPrint('HandLandmarker: no se pudo crear el detector: $e');

@@ -193,7 +193,8 @@ class HandTracker {
         selectedCam,
         preset,
         enableAudio: false,
-        imageFormatGroup: ImageFormatGroup.nv21,
+        // MediaPipe Hand Landmarker necesita los 3 planos Y/U/V.
+        imageFormatGroup: ImageFormatGroup.yuv420,
       );
       _controller = controller;
       final initialization = controller.initialize();
