@@ -1890,7 +1890,7 @@ class _PracticeContentState extends State<_PracticeContent> {
   /// Para Tarka muestra la posición numérica tradicional ("N° 6".."N° 0");
   /// para Quena y Zampoña muestra la nota musical normal.
   String _displayExpectedNote(String note) {
-    if (InstrumentService.instance.current == InstrumentType.tarka) {
+    if (_synth.instrument == InstrumentType.tarka) {
       final f = TarkaFingering.forNoteOrNearest(note);
       if (f != null) return 'N° ${f.numericPosition}';
     }
@@ -1898,7 +1898,7 @@ class _PracticeContentState extends State<_PracticeContent> {
   }
 
   String _displayNoteSubtitle(String note, int pos, int total) {
-    if (InstrumentService.instance.current == InstrumentType.tarka &&
+    if (_synth.instrument == InstrumentType.tarka &&
         TarkaFingering.forNoteOrNearest(note) != null) {
       return 'Nota $pos de $total · $note';
     }
