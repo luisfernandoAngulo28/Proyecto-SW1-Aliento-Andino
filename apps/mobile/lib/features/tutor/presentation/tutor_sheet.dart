@@ -92,7 +92,7 @@ class _TutorSheetState extends State<TutorSheet> {
         _messages.add(
           const TutorMessage(
             role: 'model',
-            text: 'Tuve un problema para responder. Probá de nuevo.',
+            text: 'Tuve un problema para responder. Prueba de nuevo.',
           ),
         );
         _sending = false;

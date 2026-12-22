@@ -93,7 +93,7 @@ class MediaPipePosturePipeline {
     } else if (shoulderTilt > 4.0) {
       score -= 10.0;
       feedback.add(
-        'Leve inclinación en hombros: relajá la parte superior del torso.',
+        'Leve inclinación en hombros: relaja la parte superior del torso.',
       );
     }
 

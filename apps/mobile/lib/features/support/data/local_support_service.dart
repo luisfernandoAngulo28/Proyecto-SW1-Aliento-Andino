@@ -93,7 +93,7 @@ class LocalSupportService {
         lower.contains('email de soporte')) {
       return const SupportReply(
         reply:
-            'Podés contactar directamente con el equipo humano de Aliento Andino escribiendo a soporte@alientoandino.org. Atendemos consultas de lunes a viernes.',
+            'Puedes contactar directamente con el equipo humano de Aliento Andino escribiendo a soporte@alientoandino.org. Atendemos consultas de lunes a viernes.',
         isLocal: true,
         action: TutorAction(
           tool: 'contact_support',
@@ -194,8 +194,8 @@ class LocalSupportService {
     return const SupportReply(
       reply:
           'No encontré una respuesta exacta en mi base local para esa consulta. '
-          'Podés probar preguntando sobre calibración de micrófono, afinación de Quena/Zampoña/Tarka, '
-          'modo sin conexión o recuperación de contraseña. También podés contactar a nuestro equipo humano en soporte@alientoandino.org.',
+          'Puedes probar preguntando sobre calibración de micrófono, afinación de Quena/Zampoña/Tarka, '
+          'modo sin conexión o recuperación de contraseña. También puedes contactar a nuestro equipo humano en soporte@alientoandino.org.',
       isLocal: true,
       action: TutorAction(
         tool: 'contact_support',

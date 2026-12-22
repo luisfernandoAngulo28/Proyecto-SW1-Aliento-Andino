@@ -380,7 +380,7 @@ class _TheoryQuizScreenState extends State<TheoryQuizScreen> {
           Text(
             good
                 ? '¡Muy bien! Dominás estos conceptos.'
-                : 'Seguí practicando, ¡vas a mejorar!',
+                : 'Sigue practicando, ¡vas a mejorar!',
             textAlign: TextAlign.center,
             style: TextStyle(color: cs.onSurfaceVariant, fontSize: 15),
           ),

@@ -148,7 +148,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Desbloqueá todo y aprendé más rápido',
+            'Desbloquea todo y aprende más rápido',
             style: TextStyle(color: Colors.white.withValues(alpha: 0.85)),
           ),
         ],
@@ -231,7 +231,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
-                            'Ahorrás 33%',
+                            'Ahorras 33%',
                             style: TextStyle(
                               color: AppTheme.success,
                               fontSize: 10,

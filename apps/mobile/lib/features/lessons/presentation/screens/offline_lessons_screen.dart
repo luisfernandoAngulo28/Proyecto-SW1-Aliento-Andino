@@ -121,7 +121,7 @@ class _OfflineLessonsScreenState extends State<OfflineLessonsScreen> {
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Text(
-            'Todavía no descargaste lecciones. Abrí una lección y tocá '
+            'Todavía no descargaste lecciones. Abre una lección y toca '
             '"Descargar para practicar sin conexión".',
             textAlign: TextAlign.center,
           ),

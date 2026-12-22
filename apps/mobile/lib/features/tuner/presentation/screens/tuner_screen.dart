@@ -231,11 +231,11 @@ class _TunerScreenContent extends StatelessWidget {
             Text('• Soplá de forma continua y suave a 15-20 cm del micrófono.'),
             SizedBox(height: 8),
             Text(
-              '• Si la aguja está a la izquierda (CALADO), subí ligeramente la presión del soplo.',
+              '• Si la aguja está a la izquierda (CALADO), sube ligeramente la presión del soplo.',
             ),
             SizedBox(height: 8),
             Text(
-              '• Si la aguja está a la derecha (ALTO), relajá el labio o abrí la embocadura.',
+              '• Si la aguja está a la derecha (ALTO), relaja el labio o abre la embocadura.',
             ),
             SizedBox(height: 8),
             Text(

@@ -41,7 +41,7 @@ class KeyboardGuidePainter extends CustomPainter {
     // Etiqueta centrada arriba de la zona.
     final tp = TextPainter(
       text: TextSpan(
-        text: 'Encuadrá embocadura y manos aquí',
+        text: 'Encuadra embocadura y manos aquí',
         style: TextStyle(
           color: color.withValues(alpha: 0.9),
           fontSize: 12,

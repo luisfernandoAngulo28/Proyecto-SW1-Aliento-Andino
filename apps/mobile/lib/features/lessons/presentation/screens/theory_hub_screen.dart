@@ -16,7 +16,7 @@ class TheoryHubScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Practicá fundamentos sin necesidad de una lección.',
+            'Practica fundamentos sin necesidad de una lección.',
             style: TextStyle(color: cs.onSurfaceVariant, fontSize: 14),
           ),
           const SizedBox(height: 16),

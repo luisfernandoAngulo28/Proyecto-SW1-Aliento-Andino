@@ -110,7 +110,7 @@ class _PostureContent extends StatelessWidget {
     if (state is PostureError) {
       return state.message;
     }
-    return 'Encuadrá tu cabeza y hombros para evaluar tu postura mientras tocás.';
+    return 'Encuadra tu cabeza y hombros para evaluar tu postura mientras tocas.';
   }
 
   Widget _actionButton(BuildContext context, PostureState state) {

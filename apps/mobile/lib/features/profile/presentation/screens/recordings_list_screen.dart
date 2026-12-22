@@ -178,7 +178,7 @@ class _RecordingsListScreenState extends State<RecordingsListScreen> {
             Icon(Icons.mic_none_rounded, color: cs.onSurfaceVariant, size: 56),
             const SizedBox(height: 16),
             Text(
-              'Todavía no tenés grabaciones',
+              'Todavía no tienes grabaciones',
               style: TextStyle(
                 color: cs.onSurface,
                 fontSize: 16,
@@ -187,7 +187,7 @@ class _RecordingsListScreenState extends State<RecordingsListScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Durante una práctica, tocá el botón de grabar (●) en la barra '
+              'Durante una práctica, toca el botón de grabar (●) en la barra '
               'para guardar tu interpretación acá.',
               textAlign: TextAlign.center,
               style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),

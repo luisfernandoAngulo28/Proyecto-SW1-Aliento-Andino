@@ -202,7 +202,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          '¿No tenés cuenta?',
+                          '¿No tienes cuenta?',
                           style: TextStyle(
                             color: Theme.of(
                               context,

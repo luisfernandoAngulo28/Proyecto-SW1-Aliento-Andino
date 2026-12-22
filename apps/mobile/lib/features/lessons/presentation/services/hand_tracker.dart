@@ -124,11 +124,11 @@ class HandTracker {
     if (status.isPermanentlyDenied) {
       _lastPermissionPermanentlyDenied = true;
       _setStage(CameraStage.failed);
-      return 'Permiso de cámara denegado. Abrí ajustes para habilitarlo.';
+      return 'Permiso de cámara denegado. Abre ajustes para habilitarlo.';
     }
     if (!status.isGranted) {
       _setStage(CameraStage.failed);
-      return 'Permiso de cámara denegado. Tocá "Reintentar" para volver a pedirlo.';
+      return 'Permiso de cámara denegado. Toca "Reintentar" para volver a pedirlo.';
     }
     _lastPermissionPermanentlyDenied = false;
 
@@ -150,7 +150,7 @@ class HandTracker {
     } on TimeoutException {
       _log('availableCameras() timeout');
       if (!_isStale(generation)) _setStage(CameraStage.failed);
-      return 'La cámara tardó demasiado en responder. Tocá "Reintentar".';
+      return 'La cámara tardó demasiado en responder. Toca "Reintentar".';
     } catch (e) {
       _log('availableCameras() falló: $e');
       if (!_isStale(generation)) _setStage(CameraStage.failed);

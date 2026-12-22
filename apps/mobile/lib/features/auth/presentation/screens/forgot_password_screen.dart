@@ -113,7 +113,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         const Icon(Icons.mark_email_read, size: 64, color: AppTheme.success),
         const SizedBox(height: 16),
         Text(
-          'Te enviamos un email con un código para restablecer tu contraseña. Revisá tu bandeja de entrada.',
+          'Te enviamos un email con un código para restablecer tu contraseña. Revisa tu bandeja de entrada.',
           textAlign: TextAlign.center,
           style: TextStyle(
             color: Theme.of(context).colorScheme.onSurface,

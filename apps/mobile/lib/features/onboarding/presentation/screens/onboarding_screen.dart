@@ -20,7 +20,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     _PageData(
       icon: Icons.music_note,
       color: Color(0xFF06B6D4),
-      title: 'Aprendé instrumentos andinos desde cero',
+      title: 'Aprende instrumentos andinos desde cero',
       description:
           'Lecciones interactivas para todos los niveles, desde tus primeras notas hasta piezas avanzadas.',
     ),
@@ -29,21 +29,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       color: Color(0xFF8B5CF6),
       title: 'Feedback con IA en tiempo real',
       description:
-          'Nuestro sistema escucha lo que tocás y te corrige nota por nota, midiendo precisión y tempo.',
+          'Nuestro sistema escucha lo que tocas y te corrige nota por nota, midiendo precisión y tempo.',
     ),
     _PageData(
       icon: Icons.emoji_events,
       color: Color(0xFFF59E0B),
-      title: 'Subí de nivel mientras practicás',
+      title: 'Sube de nivel mientras practicas',
       description:
-          'Ganá XP, desbloqueá logros y compará tu progreso semanal con la comunidad.',
+          'Gana XP, desbloquea logros y compara tu progreso semanal con la comunidad.',
     ),
     _PageData(
       icon: Icons.groups,
       color: Color(0xFF10B981),
       title: 'Comunidad de músicos',
       description:
-          'Compartí tus avances, seguí a otros pianistas y aprendé en conjunto.',
+          'Comparte tus avances, sigue a otros músicos andinos y aprende en conjunto.',
     ),
   ];
 

@@ -321,7 +321,7 @@ class _SkillLevelTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Tocá para retomar la evaluación',
+                      'Toca para retomar la evaluación',
                       style: TextStyle(
                         color: cs.onSurfaceVariant,
                         fontSize: 12,

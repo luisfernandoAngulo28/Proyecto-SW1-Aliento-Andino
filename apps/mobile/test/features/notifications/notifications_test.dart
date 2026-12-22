@@ -149,7 +149,7 @@ void main() {
       when(() => repo.list()).thenAnswer((_) async => result([]));
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
-      expect(find.text('Aún no tenés notificaciones'), findsOneWidget);
+      expect(find.text('Aún no tienes notificaciones'), findsOneWidget);
     });
 
     testWidgets('error muestra el aviso de fallo', (tester) async {

@@ -274,7 +274,7 @@ class _MyXPScreenState extends State<MyXPScreen> {
   }
 }
 
-/// Tarjeta de congeladores de racha: muestra cuántos tenés y qué hacen.
+/// Tarjeta de congeladores de racha: muestra cuántos tienes y qué hacen.
 /// Se ganan cada 7 días de racha y se consumen solos si te salteás un día.
 class _StreakFreezeCard extends StatelessWidget {
   final int count;

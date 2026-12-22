@@ -96,7 +96,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       setState(() {
         _processing = false;
         _error =
-            'No se pudo procesar el pago. Revisá los datos e intentá de nuevo.';
+            'No se pudo procesar el pago. Revisa los datos e intenta de nuevo.';
       });
     }
   }
@@ -128,7 +128,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Text(
-          'No se pudo cargar el plan. Volvé e intentá de nuevo.',
+          'No se pudo cargar el plan. Vuelve e intenta de nuevo.',
           textAlign: TextAlign.center,
           style: TextStyle(color: cs.onSurfaceVariant),
         ),
@@ -348,7 +348,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Ya tenés acceso a todas las lecciones, el feedback con IA, '
+              'Ya tienes acceso a todas las lecciones, el feedback con IA, '
               'el coach por cámara y más.',
               textAlign: TextAlign.center,
               style: TextStyle(color: cs.onSurfaceVariant),

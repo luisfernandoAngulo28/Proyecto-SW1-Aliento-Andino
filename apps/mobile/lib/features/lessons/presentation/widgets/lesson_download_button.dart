@@ -61,7 +61,7 @@ class _LessonDownloadButtonState extends State<LessonDownloadButton> {
           title: const Text('Espacio insuficiente'),
           content: const Text(
             'No hay espacio libre para descargar esta lección. '
-            'Liberá almacenamiento e intentá de nuevo.',
+            'Libera almacenamiento e intenta de nuevo.',
           ),
           actions: [
             TextButton(
@@ -76,7 +76,7 @@ class _LessonDownloadButtonState extends State<LessonDownloadButton> {
       setState(() => _busy = false);
       messenger.showSnackBar(
         const SnackBar(
-          content: Text('No se pudo descargar. Revisá tu conexión.'),
+          content: Text('No se pudo descargar. Revisa tu conexión.'),
         ),
       );
     }

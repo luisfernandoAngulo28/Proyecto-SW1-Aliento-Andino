@@ -218,7 +218,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(
           const AuthError(
             message:
-                'No se pudo iniciar sesión con Google. Probá de nuevo o usá tu '
+                'No se pudo iniciar sesión con Google. Prueba de nuevo o usa tu '
                 'email y contraseña.',
           ),
         );

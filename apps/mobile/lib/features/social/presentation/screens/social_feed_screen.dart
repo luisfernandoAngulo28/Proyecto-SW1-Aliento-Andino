@@ -151,7 +151,7 @@ class _FeedViewState extends State<_FeedView> with AutoRefreshOnResume {
         if (state is FeedLoaded) {
           if (state.posts.isEmpty) {
             // En "Siguiendo" mostramos sugerencias + CTA; en las otras pestañas
-            // un vacío simple (no aplica "seguí a alguien").
+            // un vacío simple (no aplica "sigue a alguien").
             if (state.mode != FeedMode.following) {
               return ListView(
                 padding: const EdgeInsets.only(top: 64),
@@ -198,7 +198,7 @@ class _FeedViewState extends State<_FeedView> with AutoRefreshOnResume {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Seguí a otros usuarios para ver sus publicaciones',
+                      'Sigue a otros usuarios para ver sus publicaciones',
                       style: TextStyle(color: Theme.of(context).hintColor),
                     ),
                     const SizedBox(height: 16),

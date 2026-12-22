@@ -392,7 +392,7 @@ class _PracticeContentState extends State<_PracticeContent> {
       return;
     }
     final svc = MidiInputService();
-    // Suena lo que tocás con DINÁMICA (velocity → volumen) y PEDAL (sustain →
+    // Suena lo que tocas con DINÁMICA (velocity → volumen) y PEDAL (sustain →
     // tono más largo). El scoring lo maneja MidiListenerWidget por separado.
     _midiSynthSub = svc.noteOnStream.listen((e) {
       final sustained = svc.sustainOn.value;
@@ -472,14 +472,14 @@ class _PracticeContentState extends State<_PracticeContent> {
       if (mounted) setState(() => _recordOn = false);
       return;
     }
-    // Iniciar. Con el mic ENCENDIDO grabamos el MISMO stream del detector (tocás
+    // Iniciar. Con el mic ENCENDIDO grabamos el MISMO stream del detector (tocas
     // en vivo y se graba a la vez); con el mic apagado, el grabador propio.
     if (_micEnabled) {
       final det = _sharedDetector;
       if (det == null) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
-            content: Text('Preparando el micrófono… probá de nuevo.'),
+            content: Text('Preparando el micrófono… prueba de nuevo.'),
           ),
         );
         return;
@@ -1513,9 +1513,9 @@ class _PracticeContentState extends State<_PracticeContent> {
                 Expanded(
                   child: Text(
                     connected
-                        ? 'MIDI conectado: ${device.name}. Tocá la nota en el '
+                        ? 'MIDI conectado: ${device.name}. Toca la nota en el '
                               'instrumento: avanza al acertar; si fallás, se queda en la misma.'
-                        : 'Buscando dispositivo MIDI (USB o Bluetooth)… Conectá tu '
+                        : 'Buscando dispositivo MIDI (USB o Bluetooth)… Conecta tu '
                               'instrumento digital para máxima precisión.',
                     style: TextStyle(color: cs.onSurface, fontSize: 13),
                   ),
@@ -1658,7 +1658,7 @@ class _PracticeContentState extends State<_PracticeContent> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Llevás $done de $playable notas · tomate un respiro',
+                'Llevas $done de $playable notas · tómate un respiro',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
               ),

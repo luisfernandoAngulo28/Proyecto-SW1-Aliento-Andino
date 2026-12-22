@@ -111,7 +111,7 @@ class TutorRepository {
       reply:
           'Estás sin conexión 📴. Puedo ayudarte con dudas básicas de la app '
           '(guardar lecciones, rankings, progreso, modo offline, perfil…). '
-          'Para preguntas más complejas, volvé a intentar cuando tengas internet.',
+          'Para preguntas más complejas, vuelve a intentar cuando tengas internet.',
       actions: [],
     );
   }

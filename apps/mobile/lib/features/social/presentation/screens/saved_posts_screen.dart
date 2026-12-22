@@ -100,7 +100,7 @@ class _SavedPostsScreenState extends State<SavedPostsScreen> {
                   Text(
                     _offline
                         ? offlineMessage
-                        : 'No tenés publicaciones guardadas',
+                        : 'No tienes publicaciones guardadas',
                     style: TextStyle(color: cs.onSurfaceVariant),
                     textAlign: TextAlign.center,
                   ),

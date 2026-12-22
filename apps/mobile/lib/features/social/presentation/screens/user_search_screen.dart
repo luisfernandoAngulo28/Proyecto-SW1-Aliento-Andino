@@ -133,7 +133,7 @@ class _UserSearchScreenState extends State<UserSearchScreen>
   Widget _buildUsersTab() {
     if (_loading && _tabController.index == 0) return _spinner();
     if (!_hasSearched) {
-      return _emptyState('Buscá usuarios por nombre', Icons.person_search);
+      return _emptyState('Busca usuarios por nombre', Icons.person_search);
     }
     if (_userResults.isEmpty) {
       return _emptyState('Sin resultados', Icons.search_off);
@@ -161,7 +161,7 @@ class _UserSearchScreenState extends State<UserSearchScreen>
   Widget _buildPostsTab() {
     if (_loading && _tabController.index == 1) return _spinner();
     if (!_hasSearched) {
-      return _emptyState('Buscá posts o usá #hashtag', Icons.tag);
+      return _emptyState('Busca posts o usa #hashtag', Icons.tag);
     }
     if (_postResults.isEmpty) {
       return _emptyState('Sin resultados', Icons.search_off);

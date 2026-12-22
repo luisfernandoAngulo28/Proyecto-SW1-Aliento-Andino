@@ -48,7 +48,7 @@ class PracticeToolbarHelpSheet extends StatelessWidget {
     _HelpEntry(
       Icons.timer_outlined,
       'Cronómetro',
-      'El "0s" muestra el tiempo que llevás practicando.',
+      'El "0s" muestra el tiempo que llevas practicando.',
     ),
     _HelpEntry(
       Icons.view_agenda,
@@ -59,7 +59,7 @@ class PracticeToolbarHelpSheet extends StatelessWidget {
       Icons.fiber_manual_record,
       'Grabar mi audio',
       'Graba tu interpretación por el micrófono para reescucharte en los resultados. '
-          'Funciona también con el micrófono encendido: tocás en vivo y se '
+          'Funciona también con el micrófono encendido: tocas en vivo y se '
           'graba a la vez.',
     ),
     _HelpEntry(
@@ -75,12 +75,12 @@ class PracticeToolbarHelpSheet extends StatelessWidget {
     _HelpEntry(
       Icons.cable,
       'Entrada MIDI',
-      'Conectá tu instrumento digital (USB o Bluetooth) para la máxima precisión.',
+      'Conecta tu instrumento digital (USB o Bluetooth) para la máxima precisión.',
     ),
     _HelpEntry(
       Icons.videocam,
       'Cámara (coach)',
-      'Analiza tu embocadura y manos: postura y digitación mientras tocás.',
+      'Analiza tu embocadura y manos: postura y digitación mientras tocas.',
       premium: true,
     ),
     _HelpEntry(
@@ -91,7 +91,7 @@ class PracticeToolbarHelpSheet extends StatelessWidget {
     _HelpEntry(
       Icons.repeat,
       'Repetir sección (A-B)',
-      'Elegí un rango de notas para practicarlo en bucle.',
+      'Elige un rango de notas para practicarlo en bucle.',
     ),
   ];
 
@@ -135,7 +135,7 @@ class PracticeToolbarHelpSheet extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              'Tocá un ícono de la barra de arriba para activarlo. Cuando está '
+              'Toca un ícono de la barra de arriba para activarlo. Cuando está '
               'activo se pone celeste.',
               style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13),
             ),

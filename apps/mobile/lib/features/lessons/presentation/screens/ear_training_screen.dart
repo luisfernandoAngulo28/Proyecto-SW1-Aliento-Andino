@@ -192,7 +192,7 @@ class _EarTrainingScreenState extends State<EarTrainingScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Tocá para escuchar de nuevo',
+              'Toca para escuchar de nuevo',
               style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12),
             ),
             const SizedBox(height: 28),

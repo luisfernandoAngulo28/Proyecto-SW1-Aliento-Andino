@@ -97,7 +97,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           final items = snapshot.data?.items ?? [];
           if (items.isEmpty) {
             return _emptyOrError(
-              'Aún no tenés notificaciones',
+              'Aún no tienes notificaciones',
               Icons.notifications_none,
             );
           }

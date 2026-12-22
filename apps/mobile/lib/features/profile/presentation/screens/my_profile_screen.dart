@@ -376,7 +376,7 @@ class _PremiumBanner extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Desbloqueá todas las lecciones, IA y cámara',
+                        'Desbloquea todas las lecciones, IA y cámara',
                         style: TextStyle(
                           color: cs.onSurfaceVariant,
                           fontSize: 12,

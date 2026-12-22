@@ -75,7 +75,7 @@ class _NotificationSettingsTileState extends State<NotificationSettingsTile> {
         content: const Text(
           'Para recibir el recordatorio de práctica, permití las '
           'notificaciones de Aliento Andino en los ajustes del sistema. '
-          'Podés seguir usando la app sin ellas.',
+          'Puedes seguir usando la app sin ellas.',
         ),
         actions: [
           TextButton(

@@ -18,7 +18,7 @@ class SkillAssessmentScreen extends StatefulWidget {
 class _SkillAssessmentScreenState extends State<SkillAssessmentScreen> {
   static const _questions = <_Question>[
     _Question(
-      title: '¿Hace cuánto tocás instrumentos andinos?',
+      title: '¿Hace cuánto tocas instrumentos andinos?',
       options: [
         _Option(label: 'Nunca toqué', icon: Icons.star_border, points: 0),
         _Option(label: 'Menos de 6 meses', icon: Icons.timer, points: 1),

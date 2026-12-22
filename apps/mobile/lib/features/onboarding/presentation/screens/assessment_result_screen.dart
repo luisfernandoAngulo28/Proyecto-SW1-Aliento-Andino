@@ -52,7 +52,7 @@ class _AssessmentResultScreenState extends State<AssessmentResultScreen> {
           color: const Color(0xFFF59E0B),
           title: 'Nivel Avanzado',
           description:
-              'Tenés buenas bases. Vamos a desafiarte con piezas complejas, escalas modales e improvisación.',
+              'Tienes buenas bases. Vamos a desafiarte con piezas complejas, escalas modales e improvisación.',
           cta: ctaText,
         );
       case 'intermediate':
