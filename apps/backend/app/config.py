@@ -68,7 +68,7 @@ class Settings(BaseSettings):
     google_application_credentials: str = ""
     vertex_project_id: str = ""
     vertex_location: str = "us-central1"
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # IA local (Ollama): el tutor la usa cuando no hay Gemini/Vertex configurado.
     ollama_base_url: str = ""

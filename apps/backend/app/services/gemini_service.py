@@ -190,7 +190,6 @@ async def generate_practice_feedback(
         config = types.GenerateContentConfig(
             temperature=0.6,
             max_output_tokens=120,
-            thinking_config=types.ThinkingConfig(thinking_budget=0),
         )
 
         # Reintentos: la conexión a los endpoints de IA puede resetearse de

@@ -479,7 +479,6 @@ async def run_tutor_turn(
             tools=[_function_declarations()],
             temperature=0.4,
             max_output_tokens=400,
-            thinking_config=types.ThinkingConfig(thinking_budget=0),
         )
 
         actions: list[dict] = []
