@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hand_landmarker/hand_landmarker.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../core/audio/fingering_models.dart';
 import '../../../../core/audio/instrument.dart';
 import '../../../../core/audio/instrument_service.dart';
 import '../../../../core/audio/practice_recorder.dart';
@@ -1135,7 +1136,7 @@ class _PracticeContentState extends State<_PracticeContent> {
             ),
             const SizedBox(height: 8),
             Text(
-              state.currentExpectedNote,
+              _displayExpectedNote(state.currentExpectedNote),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.primary,
                 fontSize: 64,
@@ -1143,7 +1144,11 @@ class _PracticeContentState extends State<_PracticeContent> {
               ),
             ),
             Text(
-              'Nota ${_playablePosition(state, totalPlayable)} de $totalPlayable',
+              _displayNoteSubtitle(
+                state.currentExpectedNote,
+                _playablePosition(state, totalPlayable),
+                totalPlayable,
+              ),
               style: TextStyle(
                 color: Theme.of(context).hintColor,
                 fontSize: 12,
@@ -1246,7 +1251,7 @@ class _PracticeContentState extends State<_PracticeContent> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      state.currentExpectedNote,
+                      _displayExpectedNote(state.currentExpectedNote),
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.primary,
                         fontSize: 44,
@@ -1882,6 +1887,24 @@ class _PracticeContentState extends State<_PracticeContent> {
 
   /// Widget de digitación para aerófonos andinos (Quena, Zampoña, Tarka)
   /// adaptado a la nota esperada y al instrumento activo.
+  /// Para Tarka muestra la posición numérica tradicional ("N° 6".."N° 0");
+  /// para Quena y Zampoña muestra la nota musical normal.
+  String _displayExpectedNote(String note) {
+    if (InstrumentService.instance.current == InstrumentType.tarka) {
+      final f = TarkaFingering.forNoteOrNearest(note);
+      if (f != null) return 'N° ${f.numericPosition}';
+    }
+    return note;
+  }
+
+  String _displayNoteSubtitle(String note, int pos, int total) {
+    if (InstrumentService.instance.current == InstrumentType.tarka &&
+        TarkaFingering.forNoteOrNearest(note) != null) {
+      return 'Nota $pos de $total · $note';
+    }
+    return 'Nota $pos de $total';
+  }
+
   Widget _buildAndeanFingeringWidget(BuildContext context, String? note) {
     return ActiveInstrumentFingeringWidget(note: note);
   }

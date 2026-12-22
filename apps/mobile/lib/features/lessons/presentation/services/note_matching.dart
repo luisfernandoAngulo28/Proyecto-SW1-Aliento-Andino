@@ -6,7 +6,7 @@ import 'dart:math' as math;
 /// afinados a A4 = 440 Hz exactos y el soplo hace oscilar la entonación. 60
 /// cents deja pasar esas desviaciones sin confundir semitonos vecinos (100
 /// cents de separación).
-const double kDefaultNoteToleranceCents = 60.0;
+const double kDefaultNoteToleranceCents = 75.0;
 
 /// Diferencia en cents entre [hz] y [referenceHz] (positivo = más agudo).
 double centsBetween(double hz, double referenceHz) {

@@ -18,7 +18,11 @@ class TarkaFingeringWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final resolved =
-        fingering ?? (note == null ? null : TarkaFingering.forNote(note!));
+        fingering ??
+        (note == null
+            ? null
+            : (TarkaFingering.forNote(note!) ??
+                  TarkaFingering.forNoteOrNearest(note!)));
     if (resolved == null) {
       return const Padding(
         padding: EdgeInsets.all(12),
@@ -42,7 +46,7 @@ class TarkaFingeringWidget extends StatelessWidget {
             border: Border.all(color: AppTheme.cyan.withValues(alpha: 0.5)),
           ),
           child: Text(
-            'Tarka · Número ${resolved.numericLabel}',
+            'Tarka · N° ${resolved.numericLabel}',
             style: const TextStyle(
               color: AppTheme.cyan,
               fontWeight: FontWeight.bold,
@@ -69,6 +73,25 @@ class TarkaFingeringWidget extends StatelessWidget {
               ],
             ],
           ),
+        ),
+        const SizedBox(height: 8),
+        const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.circle, size: 10, color: AppTheme.cyan),
+            SizedBox(width: 4),
+            Text(
+              'Tapar',
+              style: TextStyle(fontSize: 11, color: Colors.white70),
+            ),
+            SizedBox(width: 12),
+            Icon(Icons.circle_outlined, size: 10, color: AppTheme.muted),
+            SizedBox(width: 4),
+            Text(
+              'Destapar',
+              style: TextStyle(fontSize: 11, color: Colors.white70),
+            ),
+          ],
         ),
       ],
     );

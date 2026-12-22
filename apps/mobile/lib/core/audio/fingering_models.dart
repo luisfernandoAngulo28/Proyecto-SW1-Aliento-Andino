@@ -267,10 +267,24 @@ class TarkaFingering {
 
   /// Etiqueta corta legible de la posición numérica.
   String get numericLabel => switch (numericPosition) {
-    6 => '6 (todos tapados)',
-    0 => '0 (todos abiertos)',
-    final n => '$n',
+    6 => '6 (tapa todos)',
+    0 => '0 (destapa todos)',
+    1 => '1 (tapa el 1)',
+    final n => '$n (tapa del 1 al $n)',
   };
+
+  /// Devuelve la digitación exacta o, para notas con sostenidos/bemoles en
+  /// lecciones de Tarka en La/Re Mayor (ej. C#5, F#5), el grado diatónico más
+  /// cercano dentro del registro de la Tarka (octavas 4 a 6).
+  static TarkaFingering? forNoteOrNearest(String note) {
+    final exact = forNote(note);
+    if (exact != null) return exact;
+    final midi = parseNoteToMidi(note);
+    if (midi == null || midi < 60 || midi > 86) return null;
+    // Mapear semitono al grado diatónico inferior dentro de la escala.
+    final nearest = _byMidi[midi - 1] ?? _byMidi[midi + 1];
+    return nearest == null ? null : TarkaFingering(nearest);
+  }
 
   // Diatonic scale for Tarka across 4th and 5th octaves (Do4..Re6).
   // Uncovering one hole at a time from the bottom (6 -> 5 -> 4 -> 3 -> 2 -> 1).

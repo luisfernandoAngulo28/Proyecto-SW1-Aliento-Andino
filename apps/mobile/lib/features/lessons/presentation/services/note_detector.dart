@@ -51,13 +51,12 @@ class NoteDetector {
 
   static const int _sampleRate = 44100;
   static const int _bufferSize = 4096; // ~93ms a 44.1kHz
-  // Threshold de confianza calibrado para aerófonos reales (quena, zampoña,
-  // tarka): 0.86 rechaza zumbidos/voces de fondo pero capta el tono armónico.
-  static const double _minConfidence = 0.86;
+  // Threshold de confianza calibrado para aerófonos reales (incluyendo timbre
+  // rasposo "tara" de la tarka): 0.78 capta el tono armónico y el RMS filtra ruido.
+  static const double _minConfidence = 0.78;
   // Energía mínima (RMS, señal normalizada) para ignorar ruido ambiente/AGC de
-  // celulares cuando el usuario no está soplando el instrumento (~0.01-0.02).
-  // Un soplo real a 30-60cm produce RMS > 0.06.
-  static const double _minRms = 0.035;
+  // celulares (~0.008-0.015) sin perder soplos suaves de tarka/zampoña.
+  static const double _minRms = 0.025;
   // Frecuencia mínima aceptada: C3 (~130.81 Hz). Por debajo es típicamente
   // rumble/vibración/voces graves, no instrumento.
   static const double _minFreq = 130.0;
@@ -87,10 +86,10 @@ class NoteDetector {
   static const int _minSilenceFrames = 2; // ~186ms a 44.1kHz/4096
 
   // Estabilidad: pedir que la misma nota se detecte en N frames consecutivos
-  // antes de emitirla (~275ms). Descarta ruidos breves/clics y deja pasar notas reales.
+  // antes de emitirla (~185ms). Descarta ruidos breves y responde ágil en melodías.
   String? _candidateNote;
   int _candidateCount = 0;
-  static const int _minStableFrames = 3;
+  static const int _minStableFrames = 2;
 
   // Grabación opcional del MISMO stream del micrófono a un archivo WAV. Permite
   // TOCAR EN VIVO (detección) y GRABAR a la vez, con una sola apertura del mic
