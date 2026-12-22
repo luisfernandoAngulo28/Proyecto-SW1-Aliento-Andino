@@ -41,13 +41,13 @@ void main() {
     });
 
     test('supports 4th octave notes (e.g. A4) and numeric notation 0..6', () {
-      expect(TarkaFingering.forNote('C4')!.numericPosition, 0);
-      expect(TarkaFingering.forNote('D4')!.numericPosition, 6);
-      expect(TarkaFingering.forNote('E4')!.numericPosition, 5);
-      expect(TarkaFingering.forNote('F4')!.numericPosition, 4);
-      expect(TarkaFingering.forNote('G4')!.numericPosition, 3);
-      expect(TarkaFingering.forNote('A4')!.numericPosition, 2);
-      expect(TarkaFingering.forNote('B4')!.numericPosition, 1);
+      expect(TarkaFingering.forNote('C4')!.numericPosition, 6);
+      expect(TarkaFingering.forNote('D4')!.numericPosition, 5);
+      expect(TarkaFingering.forNote('E4')!.numericPosition, 4);
+      expect(TarkaFingering.forNote('F4')!.numericPosition, 3);
+      expect(TarkaFingering.forNote('G4')!.numericPosition, 2);
+      expect(TarkaFingering.forNote('A4')!.numericPosition, 1);
+      expect(TarkaFingering.forNote('B4')!.numericPosition, 0);
     });
 
     test('returns null for notes outside the scale', () {

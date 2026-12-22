@@ -1164,23 +1164,30 @@ class _PracticeContentState extends State<_PracticeContent> {
           ),
         ),
 
-        const Spacer(),
+        const SizedBox(height: 12),
 
-        // Guía de digitación andina
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: _buildAndeanFingeringWidget(
-            context,
-            state.currentExpectedNote,
+        // Guía de digitación andina (escalada para que nunca se corte el orificio 6)
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _buildAndeanFingeringWidget(
+                  context,
+                  state.currentExpectedNote,
+                ),
+              ),
+            ),
           ),
         ),
 
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
 
         // Evaluación según el modo (manual/cámara → botones; mic → automático)
         _buildEvaluation(context, state),
 
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
       ],
     );
   }
@@ -1219,40 +1226,45 @@ class _PracticeContentState extends State<_PracticeContent> {
 
         const SizedBox(height: 8),
 
-        // Nota a tocar — versión compacta
+        // Nota + guía de digitación en fila compacta (deja espacio generoso a la cámara)
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Toca',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      fontSize: 12,
-                    ),
-                  ),
-                  Text(
-                    state.currentExpectedNote,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.primary,
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      height: 1.0,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(width: 16),
               Expanded(
-                child: Text(
-                  'Nota ${_playablePosition(state, totalPlayable)} de $totalPlayable',
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    color: Theme.of(context).hintColor,
-                    fontSize: 12,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Toca · Nota ${_playablePosition(state, totalPlayable)} de $totalPlayable',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        fontSize: 12,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      state.currentExpectedNote,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.primary,
+                        fontSize: 44,
+                        fontWeight: FontWeight.bold,
+                        height: 1.0,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              SizedBox(
+                height: 155,
+                child: FittedBox(
+                  fit: BoxFit.contain,
+                  child: _buildAndeanFingeringWidget(
+                    context,
+                    state.currentExpectedNote,
                   ),
                 ),
               ),
@@ -1260,18 +1272,7 @@ class _PracticeContentState extends State<_PracticeContent> {
           ),
         ),
 
-        const SizedBox(height: 8),
-
-        // Guía de digitación andina compacta
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: _buildAndeanFingeringWidget(
-            context,
-            state.currentExpectedNote,
-          ),
-        ),
-
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
 
         // Evaluación según el modo
         _buildEvaluation(context, state),

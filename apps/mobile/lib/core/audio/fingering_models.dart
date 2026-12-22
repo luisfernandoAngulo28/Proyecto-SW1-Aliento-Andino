@@ -259,19 +259,18 @@ class TarkaFingering {
 
   static const int holeCount = 6;
 
-  /// Notación numérica tradicional de la tarka (0 a 6):
-  /// - `0`: todos los 6 orificios tapados (fundamental).
-  /// - `6`..`2`: número del primer orificio destapado contando desde arriba (1..6).
-  /// - `1`: todos los orificios destapados.
-  int get numericPosition {
-    final firstOpen = holesCovered.indexOf(false);
-    if (firstOpen == -1) return 0; // 6 tapados
-    return firstOpen + 1; // 1..6
-  }
+  /// Notación numérica tradicional de la tarka (0 a 6 = cantidad de orificios tapados):
+  /// - `6`: todos los 6 orificios tapados (fundamental).
+  /// - `5`..`1`: cantidad de orificios superiores tapados (1..5).
+  /// - `0`: todos los orificios abiertos (sin tapar).
+  int get numericPosition => holesCovered.where((c) => c).length;
 
-  /// Etiqueta corta legible de la posición numérica (ej. "0 (todos tapados)" o "3").
-  String get numericLabel =>
-      numericPosition == 0 ? '0 (todos tapados)' : '$numericPosition';
+  /// Etiqueta corta legible de la posición numérica.
+  String get numericLabel => switch (numericPosition) {
+    6 => '6 (todos tapados)',
+    0 => '0 (todos abiertos)',
+    final n => '$n',
+  };
 
   // Diatonic scale for Tarka across 4th and 5th octaves (Do4..Re6).
   // Uncovering one hole at a time from the bottom (6 -> 5 -> 4 -> 3 -> 2 -> 1).
