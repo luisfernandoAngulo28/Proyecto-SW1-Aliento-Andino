@@ -103,14 +103,17 @@ class _HandTrackerCameraState extends State<HandTrackerCamera>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.paused ||
+    // Solo pausar cámara cuando la app realmente va a segundo plano
+    // (paused/hidden). Evitamos `inactive` porque diálogos del sistema
+    // (permisos de mic/cámara o notificaciones) disparan inactive y dejaban
+    // la cámara colgada en negro.
+    if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
-      // El dialog de permiso provoca inactive; no cortamos esa solicitud.
       if (_stage == CameraStage.enumerating ||
           _stage == CameraStage.initializing ||
           _stage == CameraStage.ready) {
         _restartOnResume = true;
+        _landmarker?.stop();
         _tracker.stop();
       }
       return;
@@ -119,7 +122,11 @@ class _HandTrackerCameraState extends State<HandTrackerCamera>
     if (state == AppLifecycleState.resumed && _restartOnResume) {
       _restartOnResume = false;
       setState(() => _error = null);
-      _start();
+      unawaited(
+        Future<void>.delayed(const Duration(milliseconds: 250), () {
+          if (mounted) _start();
+        }),
+      );
     }
   }
 
@@ -145,13 +152,34 @@ class _HandTrackerCameraState extends State<HandTrackerCamera>
       return Container(
         color: Colors.black,
         alignment: Alignment.center,
-        child: const SizedBox(
-          width: 30,
-          height: 30,
-          child: CircularProgressIndicator(
-            strokeWidth: 2.5,
-            color: Colors.white,
-          ),
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              width: 30,
+              height: 30,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Iniciando cámara...',
+              style: TextStyle(color: Colors.white70, fontSize: 12),
+            ),
+            const SizedBox(height: 8),
+            TextButton.icon(
+              onPressed: _retry,
+              icon: const Icon(Icons.refresh, size: 15, color: Colors.white70),
+              label: const Text(
+                'Reintentar',
+                style: TextStyle(color: Colors.white70, fontSize: 12),
+              ),
+            ),
+          ],
         ),
       );
     }

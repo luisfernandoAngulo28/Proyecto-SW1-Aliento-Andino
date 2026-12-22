@@ -51,13 +51,13 @@ class NoteDetector {
 
   static const int _sampleRate = 44100;
   static const int _bufferSize = 4096; // ~93ms a 44.1kHz
-  // Threshold de confianza. Un soplo real (quena, zampoña, tarka) tiene aire y
-  // ruido, así que la confianza de YIN raramente llega a 0.92; con 0.80 se
-  // reconocen esas notas y el ruido ambiente lo filtran la compuerta de energía
-  // (RMS) y el requisito de frames estables.
-  static const double _minConfidence = 0.80;
-  // Energía mínima (RMS, señal normalizada) para considerar que hay sonido.
-  static const double _minRms = 0.008;
+  // Threshold de confianza calibrado para aerófonos reales (quena, zampoña,
+  // tarka): 0.86 rechaza zumbidos/voces de fondo pero capta el tono armónico.
+  static const double _minConfidence = 0.86;
+  // Energía mínima (RMS, señal normalizada) para ignorar ruido ambiente/AGC de
+  // celulares cuando el usuario no está soplando el instrumento (~0.01-0.02).
+  // Un soplo real a 30-60cm produce RMS > 0.06.
+  static const double _minRms = 0.035;
   // Frecuencia mínima aceptada: C3 (~130.81 Hz). Por debajo es típicamente
   // rumble/vibración/voces graves, no instrumento.
   static const double _minFreq = 130.0;
@@ -87,11 +87,10 @@ class NoteDetector {
   static const int _minSilenceFrames = 2; // ~186ms a 44.1kHz/4096
 
   // Estabilidad: pedir que la misma nota se detecte en N frames consecutivos
-  // antes de emitirla. Filtra picos de ruido ambiente que tienden a saltar
-  // entre frecuencias aleatorias, mientras que una nota real es sostenida.
+  // antes de emitirla (~275ms). Descarta ruidos breves/clics y deja pasar notas reales.
   String? _candidateNote;
   int _candidateCount = 0;
-  static const int _minStableFrames = 2;
+  static const int _minStableFrames = 3;
 
   // Grabación opcional del MISMO stream del micrófono a un archivo WAV. Permite
   // TOCAR EN VIVO (detección) y GRABAR a la vez, con una sola apertura del mic

@@ -40,8 +40,8 @@ class HandTracker {
   bool _disposed = false;
 
   static const _permissionTimeout = Duration(seconds: 15);
-  static const _cameraListTimeout = Duration(seconds: 40);
-  static const _initializationTimeout = Duration(seconds: 40);
+  static const _cameraListTimeout = Duration(seconds: 10);
+  static const _initializationTimeout = Duration(seconds: 12);
   static const _disposeTimeout = Duration(seconds: 3);
 
   /// Stream de cambios de etapa para actualizar carga, error o preview.
@@ -193,6 +193,7 @@ class HandTracker {
         selectedCam,
         preset,
         enableAudio: false,
+        imageFormatGroup: ImageFormatGroup.nv21,
       );
       _controller = controller;
       final initialization = controller.initialize();
@@ -215,8 +216,8 @@ class HandTracker {
         _log('lista a $preset (${ps.width.toInt()}x${ps.height.toInt()})');
         return null;
       } on TimeoutException {
-        _log('$preset timeout al inicializar');
-        lastError = 'timeout al inicializar';
+        _log('$preset timeout al inicializar, probando siguiente preset');
+        lastError = 'timeout al inicializar ($preset)';
         unawaited(
           initialization.then<void>(
             (_) => _disposeControllerSafe(controller),
@@ -224,7 +225,7 @@ class HandTracker {
           ),
         );
         await _disposeControllerSafe(controller);
-        break;
+        continue;
       } catch (e) {
         _log('$preset falló: $e');
         lastError = '$e';
