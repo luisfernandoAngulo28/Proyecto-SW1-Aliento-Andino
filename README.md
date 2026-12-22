@@ -110,21 +110,6 @@ Credenciales para ingresar tanto al panel Web (`:4250`) como a la app Móvil:
 - **Administrador:** `admin@alientoandino.org` / `Admin1234!` (definido en `.env`)
 - **Estudiantes (50 cuentas):** Contraseña universal `Andino123!` para todos los alumnos generados (ej: `alejandrogar@example.com`, `diegogom@example.com`, `monicasil@example.com`).
 
-### 4. Datos de Prueba y Cuentas de Acceso (Seeders)
-
-Para poblar la base de datos con lecciones andinas, logros, sesiones y comunidad de prueba:
-
-```bash
-docker compose exec backend python seed_lessons.py
-docker compose exec backend python seed_achievements.py
-docker compose exec backend python seed_all.py
-```
-
-Credenciales para ingresar tanto al panel Web (`:4250`) como a la app Móvil:
-
-- **Administrador:** `admin@alientoandino.org` / `Admin1234!` (definido en `.env`)
-- **Estudiantes (50 cuentas):** Contraseña universal `Andino123!` para todos los alumnos generados (ej: `alejandrogar@example.com`, `diegogom@example.com`, `monicasil@example.com`).
-
 ---
 
 ## Calidad y Verificación

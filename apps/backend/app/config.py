@@ -6,7 +6,13 @@ from pydantic_settings import BaseSettings
 _ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
 
 # Valores de SECRET_KEY que NUNCA deben usarse en producción.
-_WEAK_SECRET_KEYS = {"", "dev-secret-key-cambiar-en-produccion", "changeme", "secret"}
+_WEAK_SECRET_KEYS = {
+    "",
+    "dev-secret-key-cambiar-en-produccion",
+    "dev_secret_key_aliento_andino_2026",
+    "changeme",
+    "secret",
+}
 
 
 class Settings(BaseSettings):

@@ -11,6 +11,7 @@ COPY package.json pnpm-lock.yaml* ./
 RUN pnpm install --frozen-lockfile || pnpm install
 
 COPY . .
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN pnpm run build
 
 # --- Etapa 2: Servidor estático Nginx ---

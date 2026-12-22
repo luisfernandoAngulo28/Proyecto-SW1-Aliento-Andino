@@ -89,10 +89,15 @@ async def _streak_warning_loop():
 
     # Esperar 30s tras startup para que la app esté lista
     await asyncio.sleep(30)
+    sent_on_date: dict[str, object] = {}
     while True:
         try:
             now = datetime.now(UTC)
+            today = now.date()
             yesterday = (now - timedelta(days=1)).date()
+
+            # Limpiar registros de días anteriores para no crecer en memoria
+            sent_on_date = {uid: d for uid, d in sent_on_date.items() if d == today}
 
             async with async_session() as session:
                 result = await session.execute(
@@ -103,7 +108,11 @@ async def _streak_warning_loop():
                 )
                 rows = result.all()
 
+                sent_count = 0
                 for user_id, streak in rows:
+                    uid_key = str(user_id)
+                    if sent_on_date.get(uid_key) == today:
+                        continue
                     await notification_dispatcher.notify_user(
                         session,
                         user_id=user_id,
@@ -111,9 +120,11 @@ async def _streak_warning_loop():
                         body=f"Llevás {streak} día{'s' if streak != 1 else ''} seguidos. No la pierdas hoy.",
                         data={"type": "streak_warning", "streak": str(streak)},
                     )
+                    sent_on_date[uid_key] = today
+                    sent_count += 1
 
-                if rows:
-                    logger.info("Streak warning enviado a %d usuarios", len(rows))
+                if sent_count:
+                    logger.info("Streak warning enviado a %d usuarios", sent_count)
 
             # Correr cada hora
             await asyncio.sleep(60 * 60)

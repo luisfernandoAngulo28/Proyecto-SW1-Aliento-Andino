@@ -50,6 +50,7 @@ app.dependency_overrides[get_db] = override_get_db
 def event_loop():
     loop = asyncio.new_event_loop()
     yield loop
+    loop.run_until_complete(engine_test.dispose())
     loop.close()
 
 

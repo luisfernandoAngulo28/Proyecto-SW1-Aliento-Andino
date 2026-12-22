@@ -61,6 +61,7 @@ services:
       ADMIN_NAME: ${ADMIN_NAME:-Administrador Aliento Andino}
       VERTEX_PROJECT_ID: ${VERTEX_PROJECT_ID:-}
       VERTEX_LOCATION: ${VERTEX_LOCATION:-us-central1}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
       GCS_BUCKET_NAME: ${GCS_BUCKET_NAME:-}
       DEBUG: "${DEBUG:-false}"

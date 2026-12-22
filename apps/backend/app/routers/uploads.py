@@ -45,7 +45,18 @@ async def upload_media(
             detail="Solo admins pueden subir a la carpeta lessons",
         )
 
-    content = await file.read()
+    chunks: list[bytes] = []
+    total_bytes = 0
+    max_allowed = storage_service.MAX_VIDEO_SIZE
+    while chunk := await file.read(1024 * 1024):
+        total_bytes += len(chunk)
+        if total_bytes > max_allowed:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="El archivo excede el tamaño máximo permitido (50 MB)",
+            )
+        chunks.append(chunk)
+    content = b"".join(chunks)
 
     try:
         url = await storage_service.upload_media(
